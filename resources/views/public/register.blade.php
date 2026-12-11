@@ -444,23 +444,49 @@
                         </div>
                     </div>
 
-                    {{-- Navigasi Antar Langkah --}}
-                    <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6">
-                        <x-ui.button type="button" id="prev-step-btn" variant="outline" class="hidden">
-                            &larr; Sebelumnya
-                        </x-ui.button>
-
-                        <div class="ms-auto flex items-center gap-3">
-                            <x-ui.button type="button" id="next-step-btn" variant="secondary">
-                                Lanjut &rarr;
-                            </x-ui.button>
-
-                            <x-ui.button type="submit" id="submit-registration-btn" variant="primary" class="hidden">
-                                Kirim Pendaftaran
-                            </x-ui.button>
-                        </div>
-                    </div>
+                    {{-- Navigasi Antar Langkah (tombol dirender dinamis sesuai langkah aktif) --}}
+                    <div id="step-navigation-bar" class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6"></div>
                 </form>
+
+                {{-- Template tombol navigasi (tidak berada di DOM aktif kecuali untuk langkah yang sesuai) --}}
+                <template id="tpl-prev-btn">
+                    <x-ui.button type="button" data-action="prev" variant="outline">
+                        &larr; Sebelumnya
+                    </x-ui.button>
+                </template>
+                <template id="tpl-next-btn">
+                    <x-ui.button type="button" data-action="next" variant="secondary" class="ms-auto">
+                        Lanjut &rarr;
+                    </x-ui.button>
+                </template>
+                <template id="tpl-submit-btn">
+                    <x-ui.button type="submit" data-action="submit" variant="primary" class="ms-auto">
+                        Kirim Pendaftaran
+                    </x-ui.button>
+                </template>
+
+                {{-- Overlay Loading Layar Penuh Saat Mengirim Pendaftaran --}}
+                <div
+                    id="submit-loading-overlay"
+                    role="status"
+                    aria-live="assertive"
+                    class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-dark/75 p-4 backdrop-blur-xs"
+                >
+                    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xl sm:p-8">
+                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-surface">
+                            <svg class="h-8 w-8 animate-spin text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+                            </svg>
+                        </div>
+                        <p class="mt-5 text-base font-bold leading-snug text-secondary sm:text-lg">
+                            Mengirim data pendaftaran, mohon tunggu dan jangan tutup halaman ini...
+                        </p>
+                        <p class="mt-2 text-sm leading-relaxed text-muted">
+                            Proses unggah 5 berkas dapat memakan waktu beberapa detik, terutama pada jaringan HP.
+                        </p>
+                    </div>
+                </div>
 
                 <script>
                     document.addEventListener('DOMContentLoaded', () => {
@@ -477,18 +503,24 @@
 
                         let currentStep = {{ $initialStep }};
                         const totalSteps = 5;
+                        let isTransitioning = false;
+                        let isSubmitting = false;
 
                         const panels = document.querySelectorAll('[data-step-panel]');
                         const indicators = document.querySelectorAll('[data-step-indicator]');
                         const progressBar = document.getElementById('step-progress-bar');
                         const counterLabel = document.getElementById('step-counter-label');
                         const nameLabel = document.getElementById('step-name-label');
-                        const prevBtn = document.getElementById('prev-step-btn');
-                        const nextBtn = document.getElementById('next-step-btn');
-                        const submitBtn = document.getElementById('submit-registration-btn');
+                        const navBar = document.getElementById('step-navigation-bar');
+                        const tplPrev = document.getElementById('tpl-prev-btn');
+                        const tplNext = document.getElementById('tpl-next-btn');
+                        const tplSubmit = document.getElementById('tpl-submit-btn');
+                        const loadingOverlay = document.getElementById('submit-loading-overlay');
                         const errorBox = document.getElementById('client-step-error');
                         const errorText = document.getElementById('client-step-error-text');
                         const summaryContainer = document.getElementById('confirmation-summary');
+
+                        const spinnerIconHtml = '<svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>';
 
                         function showError(message) {
                             errorText.textContent = message;
@@ -499,6 +531,22 @@
                         function clearError() {
                             errorBox.classList.add('hidden');
                             errorText.textContent = '';
+                        }
+
+                        function setNavigationDisabled(disabled) {
+                            navBar.querySelectorAll('button').forEach((btn) => {
+                                btn.disabled = disabled;
+                            });
+                        }
+
+                        function showSubmitOverlay() {
+                            loadingOverlay.classList.remove('hidden');
+                            loadingOverlay.classList.add('flex');
+                        }
+
+                        function hideSubmitOverlay() {
+                            loadingOverlay.classList.add('hidden');
+                            loadingOverlay.classList.remove('flex');
                         }
 
                         function validateStep(step) {
@@ -619,6 +667,58 @@
                             });
                         }
 
+                        function renderNavigationButtons() {
+                            navBar.replaceChildren();
+
+                            // Langkah 2–5: tampilkan tombol "Sebelumnya"
+                            if (currentStep > 1) {
+                                const prevBtn = tplPrev.content.firstElementChild.cloneNode(true);
+                                prevBtn.addEventListener('click', () => {
+                                    if (isTransitioning || isSubmitting) return;
+                                    clearError();
+                                    currentStep -= 1;
+                                    renderStep();
+                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                });
+                                navBar.appendChild(prevBtn);
+                            }
+
+                            // Langkah 1–4: tampilkan tombol "Lanjut" (tanpa tombol kirim)
+                            if (currentStep < totalSteps) {
+                                const nextBtn = tplNext.content.firstElementChild.cloneNode(true);
+                                const originalHtml = nextBtn.innerHTML;
+
+                                nextBtn.addEventListener('click', () => {
+                                    if (isTransitioning || isSubmitting) return;
+                                    isTransitioning = true;
+                                    setNavigationDisabled(true);
+                                    nextBtn.innerHTML = `${spinnerIconHtml}<span>Memproses...</span>`;
+
+                                    window.setTimeout(() => {
+                                        const isValid = validateStep(currentStep);
+
+                                        if (!isValid) {
+                                            nextBtn.innerHTML = originalHtml;
+                                            setNavigationDisabled(false);
+                                            isTransitioning = false;
+                                            return;
+                                        }
+
+                                        currentStep += 1;
+                                        isTransitioning = false;
+                                        renderStep();
+                                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                                    }, 160);
+                                });
+
+                                navBar.appendChild(nextBtn);
+                            } else {
+                                // Langkah 5: hanya tampilkan "Sebelumnya" dan "Kirim Pendaftaran"
+                                const submitBtn = tplSubmit.content.firstElementChild.cloneNode(true);
+                                navBar.appendChild(submitBtn);
+                            }
+                        }
+
                         function renderStep() {
                             panels.forEach((panel) => {
                                 const step = Number(panel.dataset.stepPanel);
@@ -641,37 +741,42 @@
                             nameLabel.textContent = stepLabels[currentStep];
                             progressBar.style.width = `${(currentStep / totalSteps) * 100}%`;
 
-                            prevBtn.classList.toggle('hidden', currentStep === 1);
-                            nextBtn.classList.toggle('hidden', currentStep === totalSteps);
-                            submitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+                            renderNavigationButtons();
 
                             if (currentStep === 5) {
                                 buildSummary();
                             }
                         }
 
-                        nextBtn.addEventListener('click', () => {
-                            if (!validateStep(currentStep)) return;
-                            if (currentStep < totalSteps) {
-                                currentStep += 1;
-                                renderStep();
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }
-                        });
-
-                        prevBtn.addEventListener('click', () => {
-                            clearError();
-                            if (currentStep > 1) {
-                                currentStep -= 1;
-                                renderStep();
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                        // Cegah tombol Enter mengirim form sebelum mencapai Langkah 5
+                        form.addEventListener('keydown', (event) => {
+                            if (event.key === 'Enter' && event.target.tagName !== 'TEXTAREA' && currentStep < totalSteps) {
+                                event.preventDefault();
                             }
                         });
 
                         form.addEventListener('submit', (event) => {
+                            if (currentStep < totalSteps || isSubmitting) {
+                                event.preventDefault();
+                                return;
+                            }
+
                             if (!validateStep(5)) {
                                 event.preventDefault();
+                                return;
                             }
+
+                            isSubmitting = true;
+                            setNavigationDisabled(true);
+                            showSubmitOverlay();
+                        });
+
+                        // Pastikan loading tertutup bila pengguna kembali dari cache browser
+                        window.addEventListener('pageshow', () => {
+                            isSubmitting = false;
+                            isTransitioning = false;
+                            hideSubmitOverlay();
+                            setNavigationDisabled(false);
                         });
 
                         renderStep();

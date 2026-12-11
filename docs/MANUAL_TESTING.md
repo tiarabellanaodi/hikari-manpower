@@ -26,3 +26,11 @@ php artisan db:seed --class=DummyApplicantSeeder
    - Masukkan kode salah atau tanggal lahir salah → pesan error netral yang tidak membocorkan field mana yang salah.
 7. **Rate Limit**
    - Kirim form `/cek-status` lebih dari 10 kali dalam 1 menit (atau `/daftar` lebih dari 5 kali dalam 1 menit) → sistem merespons `429 Too Many Requests`.
+8. **Navigasi Tombol Per Langkah & Proteksi Enter (`/daftar`)**
+   - Langkah 1: hanya tampil tombol **Lanjut**; tekan **Enter** di kolom input → form tidak terkirim.
+   - Langkah 2, 3, dan 4: hanya tampil **Sebelumnya** dan **Lanjut**; klik **Sebelumnya** lalu **Lanjut** → seluruh data yang sudah diisi tetap utuh.
+   - Langkah 5: hanya tampil **Sebelumnya** dan **Kirim Pendaftaran** (tidak ada tombol **Lanjut**).
+9. **Indikator Loading & Cegah Submit Ganda (`/daftar`)**
+   - Klik **Lanjut** → tombol menampilkan spinner + *"Memproses..."* dan nonaktif sementara hingga validasi/perpindahan langkah selesai.
+   - Pada Langkah 5, centang persetujuan lalu klik **Kirim Pendaftaran** → muncul overlay layar penuh semi-transparan dengan spinner, pesan *"Mengirim data pendaftaran, mohon tunggu dan jangan tutup halaman ini..."*, serta penekanan waktu unggah berkas di jaringan HP; seluruh tombol dinonaktifkan agar tidak bisa diklik ganda.
+   - Jika terjadi error validasi server (mis. NIK ganda) → halaman memuat ulang tanpa overlay, tombol kembali aktif, dan langsung diarahkan ke langkah yang bermasalah.
