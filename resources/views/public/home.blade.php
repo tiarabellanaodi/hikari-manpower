@@ -37,15 +37,24 @@
                 LPK Hikari Man Power berdiri sejak 2019 dan berstatus Sending Organization (SO) resmi sejak 2020. Pelatihan bahasa dan budaya Jepang selama 6 bulan di asrama dengan proses yang jelas dan transparan.
             </p>
 
-            <div class="mt-8 flex flex-wrap items-center gap-4">
-                <x-ui.button :href="route('register.index')" variant="primary" size="lg">
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                <x-ui.button :href="route('register.index')" variant="primary" size="lg" class="w-full sm:w-auto">
                     Daftar Sekarang
                 </x-ui.button>
 
+                <x-ui.button :href="route('status.index')" variant="outline-light" size="lg" class="w-full sm:w-auto">
+                    Cek Status Pendaftaran
+                </x-ui.button>
+
                 @if ($whatsappUrl)
-                    <x-ui.button :href="$whatsappUrl" target="_blank" rel="noopener noreferrer" variant="outline-light" size="lg">
+                    <a
+                        href="{{ $whatsappUrl }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex min-h-11 items-center justify-center rounded-lg px-3 py-2 text-base font-semibold text-white/90 underline underline-offset-4 transition-colors hover:text-white sm:ms-1"
+                    >
                         Konsultasi via WhatsApp
-                    </x-ui.button>
+                    </a>
                 @endif
             </div>
         </div>
@@ -252,6 +261,27 @@
                     <x-ui.faq-accordion :items="$faqs->map(fn ($faq) => ['question' => $faq->question, 'answer' => $faq->answer])->all()" />
                 </div>
             @endif
+        </div>
+    </section>
+
+    {{-- 7B. Bagian Ringkas Cek Status Pendaftaran (Latar Putih) --}}
+    <section class="bg-white py-12">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="flex flex-col gap-5 rounded-2xl border border-secondary/20 bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-xl font-bold text-secondary sm:text-2xl">
+                        Sudah mendaftar? Cek status pendaftaran Anda
+                    </h2>
+                    <p class="mt-2 text-base leading-relaxed text-ink">
+                        Pantau perkembangan penyaringan awal dan hasil seleksi cukup dengan memasukkan kode pendaftaran dan tanggal lahir Anda.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <x-ui.button :href="route('status.index')" variant="secondary" size="lg" class="w-full sm:w-auto">
+                        Cek Status Pendaftaran
+                    </x-ui.button>
+                </div>
+            </div>
         </div>
     </section>
 

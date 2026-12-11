@@ -67,3 +67,9 @@ php artisan db:seed --class=DummySawSeeder
 15. **Pembatasan Hak Akses Role HR**
     - Login sebagai **HR** (`hr@hikari.test` / `password`) → pastikan sidebar hanya menampilkan **Pendaftar**, **Input Nilai**, dan **Ranking SAW** (HR dapat melihat detail pendaftar, mengunduh berkas privat, mengisi nilai, menghitung ranking, mengubah keputusan, dan mengekspor Excel).
     - Coba akses langsung `/admin/criteria`, `/admin/site-settings`, `/admin/programs`, `/admin/batches`, `/admin/staff-members` sebagai HR → seluruhnya ditolak (`403 Forbidden`).
+16. **Akses Cek Status dari Beranda & Tampilan Hasil `/cek-status`**
+    - Buka `/` (Beranda) → pastikan di hero terdapat tombol **Daftar Sekarang** (merah) sejajar dengan **Cek Status Pendaftaran** (outline putih) dan di bagian bawah sebelum ajakan daftar terdapat kotak *"Sudah mendaftar? Cek status pendaftaran Anda"* dengan tombol menuju `/cek-status`; cek di layar HP agar tombol bertumpuk rapi.
+    - Di `/cek-status`, tekan tombol **Cek Status** → tombol berubah menjadi spinner + *"Memeriksa..."* dan nonaktif sementara.
+    - Saat hasil ditemukan → banner status besar (ikon + judul besar + teks penjelasan ≥ 16px) tampil di paling atas di atas form pencarian, halaman otomatis menggulir halus ke banner tanpa tertutup navbar, dan tombol form di bawahnya berbunyi **Cek Pendaftaran Lain**.
+    - Uji warna/ikon banner pada beberapa status (mis. `passed_filter` biru navy, `ineligible` oranye dengan link Job Matching untuk usia > 30, `accepted` hijau, `rejected` merah gelap lembut).
+    - Saat data tidak ditemukan → pesan error netral tampil jelas di atas form dan halaman otomatis menggulir ke pesan tersebut.
