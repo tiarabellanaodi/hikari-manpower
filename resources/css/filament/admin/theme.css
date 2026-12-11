@@ -1,0 +1,84 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../../tokens.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/*
+ * Penyesuaian minimal panel admin Filament agar selaras dengan Style Guide
+ * LPK Hikari Man Power: latar terang (surface), topbar navy (secondary),
+ * sidebar navy-dark, dan tombol/item aktif merah (primary) bertuliskan putih.
+ */
+.fi-body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+}
+
+/* Topbar bernuansa navy */
+.fi-topbar {
+    background-color: var(--color-secondary);
+    color: white;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+}
+
+.fi-topbar .fi-icon-btn,
+.fi-topbar .fi-topbar-item-label,
+.fi-topbar .fi-topbar-item-btn > .fi-icon {
+    color: rgb(255 255 255 / 0.9);
+}
+
+.fi-topbar .fi-icon-btn:hover,
+.fi-topbar .fi-topbar-item-btn:hover {
+    background-color: rgb(255 255 255 / 0.12);
+    color: white;
+}
+
+/* Sidebar bernuansa navy-dark */
+.fi-sidebar,
+.fi-sidebar-header {
+    background-color: var(--color-navy-dark) !important;
+}
+
+.fi-sidebar-header {
+    box-shadow: none;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+/* Latar putih halus untuk logo di area navy agar tetap kontras */
+.fi-topbar .fi-logo,
+.fi-sidebar-header .fi-logo {
+    background-color: white;
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.625rem;
+}
+
+.fi-sidebar-group-label {
+    color: rgb(255 255 255 / 0.65);
+}
+
+.fi-sidebar-group-btn .fi-icon {
+    color: rgb(255 255 255 / 0.65);
+}
+
+.fi-sidebar-item-label {
+    color: rgb(255 255 255 / 0.9);
+}
+
+.fi-sidebar-item-btn > .fi-icon {
+    color: rgb(255 255 255 / 0.75);
+}
+
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible {
+    background-color: rgb(255 255 255 / 0.12);
+}
+
+/* Item aktif memakai primary (merah) dengan teks & ikon putih (tanpa teks merah di atas navy) */
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--color-primary);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
+    color: white;
+}

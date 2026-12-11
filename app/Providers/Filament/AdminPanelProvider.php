@@ -28,6 +28,10 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('LPK Hikari Man Power')
+            ->brandLogo(asset('images/logo.png'))
+            ->brandLogoHeight('2.25rem')
+            ->darkMode(false)
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->colors([
                 'primary' => Color::hex('#C8102E'),
             ])

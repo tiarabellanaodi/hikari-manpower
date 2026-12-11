@@ -7,6 +7,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::view('/style-guide', 'style-guide')->name('style-guide');
+
 Route::middleware('auth')
     ->prefix('admin/documents')
     ->name('admin.documents.')
