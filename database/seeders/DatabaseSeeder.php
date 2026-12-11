@@ -10,12 +10,15 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Menjalankan seluruh seeder aplikasi.
+     * Menjalankan seluruh seeder awal aplikasi.
      */
     public function run(): void
     {
         $this->call([
-            AdminUserSeeder::class,
+            UserSeeder::class,
+            ProgramSeeder::class,
+            CriterionSeeder::class,
+            SiteSettingSeeder::class,
         ]);
     }
 }
