@@ -4,17 +4,17 @@
     $settings = SiteSetting::query()->pluck('value', 'key');
     $logoExists = file_exists(public_path('images/logo.png'));
 
-    $phoneDisplay = $settings['phone_display'] ?? '[DUMMY] 0812-0000-0000';
-    $whatsappNumber = preg_replace('/\D+/', '', (string) ($settings['whatsapp_number'] ?? '6281200000000'));
-    $email = $settings['email'] ?? 'info-dummy@hikarimanpower.test';
-    $address = $settings['address'] ?? '[DUMMY] Kabupaten Purwakarta, Jawa Barat';
-    $officeHours = $settings['office_hours'] ?? '[DUMMY] Senin - Jumat, 08.00 - 16.00 WIB';
-    $facebookUrl = $settings['facebook_url'] ?? '#';
-    $instagramUrl = $settings['instagram_url'] ?? '#';
-    $tiktokUrl = $settings['tiktok_url'] ?? '#';
+    $phoneDisplay = $settings['phone_display'] ?? '-';
+    $whatsappNumber = preg_replace('/\D+/', '', (string) ($settings['whatsapp_number'] ?? ''));
+    $email = $settings['email'] ?? '-';
+    $address = $settings['address'] ?? '-';
+    $officeHours = $settings['office_hours'] ?? '-';
+    $facebookUrl = $settings['facebook_url'] ?? null;
+    $instagramUrl = $settings['instagram_url'] ?? null;
+    $tiktokUrl = $settings['tiktok_url'] ?? null;
 @endphp
 
-<footer id="kontak" class="bg-navy-dark text-white">
+<footer class="bg-navy-dark text-white">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div class="grid gap-10 md:grid-cols-3">
             {{-- Identitas LPK --}}
@@ -47,12 +47,16 @@
             {{-- Tautan Cepat --}}
             <div>
                 <h2 class="text-base font-bold text-white">Navigasi Cepat</h2>
-                <ul class="mt-4 space-y-2.5 text-sm text-white/80">
-                    <li><a href="{{ url('/') }}" class="hover:text-white hover:underline">Beranda</a></li>
-                    <li><a href="#program" class="hover:text-white hover:underline">Program Pelatihan</a></li>
-                    <li><a href="#alur" class="hover:text-white hover:underline">Alur Pendaftaran</a></li>
-                    <li><a href="#biaya" class="hover:text-white hover:underline">Informasi Biaya</a></li>
-                    <li><a href="#faq" class="hover:text-white hover:underline">Pertanyaan Umum (FAQ)</a></li>
+                <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-white/80">
+                    <li><a href="{{ route('home') }}" class="hover:text-white hover:underline">Beranda</a></li>
+                    <li><a href="{{ route('profile') }}" class="hover:text-white hover:underline">Profil LPK</a></li>
+                    <li><a href="{{ route('programs.index') }}" class="hover:text-white hover:underline">Program</a></li>
+                    <li><a href="{{ route('alumni') }}" class="hover:text-white hover:underline">Alumni</a></li>
+                    <li><a href="{{ route('requirements') }}" class="hover:text-white hover:underline">Syarat</a></li>
+                    <li><a href="{{ route('flow') }}" class="hover:text-white hover:underline">Alur Pendaftaran</a></li>
+                    <li><a href="{{ route('cost') }}" class="hover:text-white hover:underline">Informasi Biaya</a></li>
+                    <li><a href="{{ route('faq') }}" class="hover:text-white hover:underline">FAQ</a></li>
+                    <li><a href="{{ route('contact') }}" class="hover:text-white hover:underline">Kontak</a></li>
                 </ul>
             </div>
 
@@ -67,9 +71,13 @@
                     <div>
                         <dt class="font-semibold text-white">WhatsApp / Telepon</dt>
                         <dd>
-                            <a href="https://wa.me/{{ $whatsappNumber }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">
+                            @if ($whatsappNumber !== '')
+                                <a href="https://wa.me/{{ $whatsappNumber }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">
+                                    {{ $phoneDisplay }}
+                                </a>
+                            @else
                                 {{ $phoneDisplay }}
-                            </a>
+                            @endif
                         </dd>
                     </div>
                     <div>
@@ -83,15 +91,21 @@
                 </dl>
 
                 <div class="mt-5 flex flex-wrap gap-3 text-sm font-medium">
-                    <a href="{{ $facebookUrl }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/25 px-3 py-1.5 text-white/90 hover:bg-white/10 hover:text-white">
-                        Facebook
-                    </a>
-                    <a href="{{ $instagramUrl }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/25 px-3 py-1.5 text-white/90 hover:bg-white/10 hover:text-white">
-                        Instagram
-                    </a>
-                    <a href="{{ $tiktokUrl }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/25 px-3 py-1.5 text-white/90 hover:bg-white/10 hover:text-white">
-                        TikTok
-                    </a>
+                    @if ($facebookUrl)
+                        <a href="{{ $facebookUrl }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/25 px-3 py-1.5 text-white/90 hover:bg-white/10 hover:text-white">
+                            Facebook
+                        </a>
+                    @endif
+                    @if ($instagramUrl)
+                        <a href="{{ $instagramUrl }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/25 px-3 py-1.5 text-white/90 hover:bg-white/10 hover:text-white">
+                            Instagram
+                        </a>
+                    @endif
+                    @if ($tiktokUrl)
+                        <a href="{{ $tiktokUrl }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/25 px-3 py-1.5 text-white/90 hover:bg-white/10 hover:text-white">
+                            TikTok
+                        </a>
+                    @endif
                 </div>
             </div>
         </div>

@@ -42,9 +42,9 @@ Program yang bisa didaftar lewat website: **Magang, Tokutei Ginou (TG), Engineer
 - Ranking dihitung per angkatan, dengan penanda batas kuota.
 
 # FITUR
-**Publik:** beranda, profil LPK, halaman program (Magang, TG, Engineering, serta Job Matching sebagai info), syarat, alur pendaftaran, informasi biaya (diisi dari admin), FAQ, form pendaftaran, upload berkas (CV, KTP, KK, ijazah, transkrip nilai), cek status pendaftaran (kode pendaftaran + tanggal lahir), tombol WhatsApp (link `wa.me`), tautan Facebook/Instagram/TikTok, bagian alumni/testimoni (konten dari admin), dan status buka/tutup pendaftaran per angkatan.
+**Publik:** beranda, profil LPK beserta daftar staf/Tim Kami (`/profil`), halaman program (Magang, TG, Engineering, serta Job Matching sebagai info), halaman alumni/testimoni (`/alumni`, dengan filter per program, konten dari admin), syarat, alur pendaftaran, informasi biaya (diisi dari admin), FAQ, form pendaftaran, upload berkas (CV, KTP, KK, ijazah, transkrip nilai), cek status pendaftaran (kode pendaftaran + tanggal lahir), tombol WhatsApp (link `wa.me`), tautan Facebook/Instagram/TikTok, dan status buka/tutup pendaftaran per angkatan.
 
-**Admin (`/admin`, Filament):** kelola konten (profil, program, FAQ, biaya, alumni), kelola angkatan (kuota, tanggal, status buka/tutup), kelola pendaftar dan berkas, input nilai, kelola kriteria dan bobot SAW, tombol hitung ranking, ekspor pendaftar dan ranking ke Excel.
+**Admin (`/admin`, Filament):** kelola konten (profil, program, FAQ, biaya, alumni, staf/`staff_members`, gambar hero beranda & gambar header halaman publik di Pengaturan Situs), kelola angkatan (kuota, tanggal, status buka/tutup), kelola pendaftar dan berkas, input nilai, kelola kriteria dan bobot SAW, tombol hitung ranking, ekspor pendaftar dan ranking ke Excel.
 
 **Role:** Admin (akses penuh) dan HR (pendaftar, nilai, ranking, ekspor; tanpa pengaturan sistem dan pengguna).
 
@@ -73,7 +73,7 @@ Warna (simpan sebagai tema Tailwind / CSS variables di satu tempat, jangan hardc
 Tipografi: satu font sans-serif bersih (Inter atau Poppins), hierarki jelas, ukuran isi minimal 16px di HP.
 
 Struktur halaman:
-- Navbar: logo, Beranda, Program, Alur, Biaya, FAQ, Kontak, tombol "Daftar Sekarang" (hamburger di HP).
+- Navbar: logo, Beranda, Profil, Program, Alumni, dropdown Informasi (Syarat, Alur Pendaftaran, Biaya, FAQ), Kontak, tombol "Daftar Sekarang" (hamburger di HP).
 - Beranda berurutan: hero (judul, kalimat singkat, tombol Daftar dan WhatsApp), keunggulan (status SO, satu pintu), program, alur pendaftaran per langkah, biaya ringkas, alumni/testimoni, FAQ ringkas, ajakan daftar, footer (alamat, kontak, medsos).
 - Form pendaftaran multi-langkah (data diri, pendidikan, kesehatan, upload berkas, konfirmasi) dengan indikator progres.
 - Halaman status pendaftaran berbentuk timeline sederhana.

@@ -31,6 +31,6 @@
     };
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium {$variantClasses}"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-sm font-medium {$variantClasses}"]) }}>
     {{ $slot->isNotEmpty() ? $slot : $defaultLabel }}
 </span>

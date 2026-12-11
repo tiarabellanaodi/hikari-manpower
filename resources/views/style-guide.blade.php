@@ -3,7 +3,7 @@
     <section class="relative overflow-hidden bg-navy-dark py-14 text-white">
         <div class="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-primary/20" aria-hidden="true"></div>
         <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
-            <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-sm font-medium text-white">
+            <span class="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3.5 py-1 text-sm font-medium text-white">
                 <span class="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true"></span>
                 Langkah 4A &bull; Panduan Desain UI
             </span>

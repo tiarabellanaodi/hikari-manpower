@@ -83,6 +83,13 @@ class SiteSettingSeeder extends Seeder
                 'type' => 'richtext',
                 'value' => '[DUMMY] LPK Hikari Man Power berdiri sejak 2019 di Purwakarta dan berstatus Sending Organization (SO) sejak 2020. Pelatihan dan pemberangkatan ke Jepang dilakukan satu pintu dengan masa pelatihan 6 bulan di asrama.',
             ],
+            [
+                'key' => 'hero_image',
+                'label' => 'Gambar Latar Hero Beranda',
+                'group' => 'profile',
+                'type' => 'text',
+                'value' => null,
+            ],
 
             // Grup: Informasi Biaya
             [
@@ -92,10 +99,75 @@ class SiteSettingSeeder extends Seeder
                 'type' => 'richtext',
                 'value' => '[DUMMY] Rincian estimasi biaya pelatihan, asrama, dokumen, dan skema pembayaran akan diisi oleh Admin LPK sesuai ketentuan resmi terbaru.',
             ],
+
+            // Grup: Gambar Header Halaman Publik
+            [
+                'key' => 'page_hero_default',
+                'label' => 'Gambar Header Default (Semua Halaman)',
+                'group' => 'header_images',
+                'type' => 'text',
+                'value' => null,
+            ],
+            [
+                'key' => 'page_hero_profil',
+                'label' => 'Header Halaman Profil',
+                'group' => 'header_images',
+                'type' => 'text',
+                'value' => null,
+            ],
+            [
+                'key' => 'page_hero_program',
+                'label' => 'Header Halaman Program (Daftar & Detail)',
+                'group' => 'header_images',
+                'type' => 'text',
+                'value' => null,
+            ],
+            [
+                'key' => 'page_hero_alumni',
+                'label' => 'Header Halaman Alumni',
+                'group' => 'header_images',
+                'type' => 'text',
+                'value' => null,
+            ],
+            [
+                'key' => 'page_hero_syarat',
+                'label' => 'Header Halaman Syarat',
+                'group' => 'header_images',
+                'type' => 'text',
+                'value' => null,
+            ],
+            [
+                'key' => 'page_hero_alur',
+                'label' => 'Header Halaman Alur Pendaftaran',
+                'group' => 'header_images',
+                'type' => 'text',
+                'value' => null,
+            ],
+            [
+                'key' => 'page_hero_biaya',
+                'label' => 'Header Halaman Biaya',
+                'group' => 'header_images',
+                'type' => 'text',
+                'value' => null,
+            ],
+            [
+                'key' => 'page_hero_faq',
+                'label' => 'Header Halaman FAQ',
+                'group' => 'header_images',
+                'type' => 'text',
+                'value' => null,
+            ],
+            [
+                'key' => 'page_hero_kontak',
+                'label' => 'Header Halaman Kontak',
+                'group' => 'header_images',
+                'type' => 'text',
+                'value' => null,
+            ],
         ];
 
         foreach ($settings as $item) {
-            SiteSetting::updateOrCreate(
+            SiteSetting::firstOrCreate(
                 ['key' => $item['key']],
                 $item,
             );

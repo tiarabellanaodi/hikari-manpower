@@ -1,0 +1,278 @@
+<x-layouts.public
+    title="Beranda"
+    description="LPK Hikari Man Power Purwakarta — Sending Organization (SO) resmi pelatihan dan pemberangkatan kerja ke Jepang satu pintu."
+>
+    {{-- 1. Hero Section (Gambar dari site_settings / public/images/hero.jpg / fallback latar navy + overlay navy) --}}
+    @php
+        $heroImagePath = $settings['hero_image'] ?? null;
+        $heroImageUrl = null;
+
+        if (! empty($heroImagePath) && \Illuminate\Support\Facades\Storage::disk('public')->exists($heroImagePath)) {
+            $heroImageUrl = asset('storage/' . $heroImagePath);
+        } elseif (file_exists(public_path('images/hero.jpg'))) {
+            $heroImageUrl = asset('images/hero.jpg');
+        }
+    @endphp
+    <section class="relative overflow-hidden bg-navy-dark py-16 text-white sm:py-20">
+        @if ($heroImageUrl)
+            <img
+                src="{{ $heroImageUrl }}"
+                alt="Pelatihan dan persiapan kerja ke Jepang di LPK Hikari Man Power Purwakarta"
+                class="absolute inset-0 h-full w-full object-cover object-center"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-navy-dark/90 via-navy-dark/80 to-navy-dark/65" aria-hidden="true"></div>
+        @endif
+        <div class="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-primary/20" aria-hidden="true"></div>
+        <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+            <x-ui.batch-status :open-batch="$openBatch" theme="dark" />
+
+            <h1 class="mt-6 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+                Pelatihan &amp; Pemberangkatan Kerja ke Jepang Satu Pintu di Purwakarta
+            </h1>
+
+            <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+                LPK Hikari Man Power berdiri sejak 2019 dan berstatus Sending Organization (SO) resmi sejak 2020. Pelatihan bahasa dan budaya Jepang selama 6 bulan di asrama dengan proses yang jelas dan transparan.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+                <x-ui.button :href="route('register.placeholder')" variant="primary" size="lg">
+                    Daftar Sekarang
+                </x-ui.button>
+
+                @if ($whatsappUrl)
+                    <x-ui.button :href="$whatsappUrl" target="_blank" rel="noopener noreferrer" variant="outline-light" size="lg">
+                        Konsultasi via WhatsApp
+                    </x-ui.button>
+                @endif
+            </div>
+        </div>
+    </section>
+
+    {{-- 2. Keunggulan LPK (Latar Putih) --}}
+    <section class="bg-white py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="max-w-2xl">
+                <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Mengapa Memilih LPK Hikari Man Power?</h2>
+                <p class="mt-2 text-base text-muted">
+                    Satu-satunya LPK pemberangkatan ke Jepang berstatus Sending Organization (SO) di Kabupaten Purwakarta.
+                </p>
+            </div>
+
+            @php
+                $advantages = [
+                    [
+                        'title' => 'Berstatus Sending Organization (SO)',
+                        'desc' => 'Berdiri sejak 2019 dan berizin SO sejak 2020, sehingga proses pelatihan hingga pemberangkatan legal dan terjamin.',
+                    ],
+                    [
+                        'title' => 'Pelatihan & Keberangkatan Satu Pintu',
+                        'desc' => 'Seluruh tahapan dari belajar bahasa, wawancara user, pengurusan dokumen, sampai berangkat ditangani dalam satu lembaga.',
+                    ],
+                    [
+                        'title' => 'Pelatihan 6 Bulan di Asrama',
+                        'desc' => 'Pembinaan intensif bahasa Jepang, etos kerja, dan kedisiplinan di lingkungan asrama yang terarah.',
+                    ],
+                    [
+                        'title' => 'Kelas Terfokus (20 Peserta/Angkatan)',
+                        'desc' => 'Penerimaan dua kali setahun dengan kapasitas rata-rata 20 peserta per angkatan agar pendampingan maksimal.',
+                    ],
+                ];
+            @endphp
+
+            <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ($advantages as $item)
+                    <div class="rounded-2xl border border-slate-200 bg-surface/60 p-6">
+                        <div class="h-1.5 w-10 rounded-full bg-primary" aria-hidden="true"></div>
+                        <h3 class="mt-4 text-lg font-bold text-secondary">{{ $item['title'] }}</h3>
+                        <p class="mt-2 text-base leading-relaxed text-ink">{{ $item['desc'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="mt-8">
+                <x-ui.button :href="route('profile')" variant="outline">
+                    Pelajari Profil LPK Selengkapnya
+                </x-ui.button>
+            </div>
+        </div>
+    </section>
+
+    {{-- 3. Ringkasan Program (Latar Surface) --}}
+    <section class="bg-surface py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-2xl">
+                    <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Program Pelatihan &amp; Penyaluran</h2>
+                    <p class="mt-2 text-base text-muted">
+                        Pilih program yang sesuai dengan latar belakang pendidikan dan tujuan karier Anda di Jepang.
+                    </p>
+                </div>
+                <x-ui.button :href="route('programs.index')" variant="outline" size="sm">
+                    Lihat Semua Program
+                </x-ui.button>
+            </div>
+
+            <div class="mt-8 grid gap-6 md:grid-cols-2">
+                @foreach ($programs as $program)
+                    <x-ui.program-card
+                        :name="$program->name"
+                        :short-description="$program->short_description ?? \Illuminate\Support\Str::limit(strip_tags((string) $program->description), 160)"
+                        :duration="$program->duration"
+                        :is-registrable="$program->is_registrable"
+                        :detail-url="route('programs.show', $program)"
+                        :register-url="$program->is_registrable ? route('register.placeholder', ['program' => $program->slug]) : null"
+                    />
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 4. Alur Pendaftaran Bergambar Langkah (Latar Putih) --}}
+    <section class="bg-white py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-2xl">
+                    <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Alur Pendaftaran &amp; Seleksi</h2>
+                    <p class="mt-2 text-base text-muted">
+                        Tahapan pendaftaran daring hingga pemberangkatan yang transparan dari awal.
+                    </p>
+                </div>
+                <x-ui.button :href="route('flow')" variant="outline" size="sm">
+                    Detail Alur &amp; Syarat
+                </x-ui.button>
+            </div>
+
+            <div class="mt-8">
+                @include('public.partials.registration-steps')
+            </div>
+        </div>
+    </section>
+
+    {{-- 5. Informasi Biaya Ringkas (Latar Surface) --}}
+    <section class="bg-surface py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+                <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                    <div class="max-w-3xl">
+                        <x-ui.badge variant="info">Transparansi Biaya</x-ui.badge>
+                        <h2 class="mt-3 text-2xl font-bold text-secondary sm:text-3xl">Informasi Biaya Pelatihan &amp; Pemberangkatan</h2>
+                        <div class="mt-3 space-y-2 text-base leading-relaxed text-ink">
+                            {!! $settings['cost_info'] ?? '<p>Informasi biaya belum diisi oleh admin LPK.</p>' !!}
+                        </div>
+                    </div>
+                    <div class="flex shrink-0 flex-wrap gap-3">
+                        <x-ui.button :href="route('cost')" variant="secondary">
+                            Lihat Rincian Biaya
+                        </x-ui.button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 6. Alumni & Testimoni (Latar Putih) --}}
+    <section class="bg-white py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-2xl">
+                    <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Cerita Alumni LPK Hikari Man Power</h2>
+                    <p class="mt-2 text-base text-muted">
+                        Pengalaman peserta yang telah mengikuti pelatihan di asrama dan berangkat bekerja ke Jepang.
+                    </p>
+                </div>
+                <x-ui.button :href="route('alumni')" variant="outline" size="sm">
+                    Lihat semua alumni
+                </x-ui.button>
+            </div>
+
+            @if ($testimonials->isEmpty())
+                <div class="mt-8">
+                    <x-ui.alert variant="info">Belum ada testimoni alumni yang ditampilkan.</x-ui.alert>
+                </div>
+            @else
+                <div class="mt-8 grid gap-6 md:grid-cols-3">
+                    @foreach ($testimonials as $testimonial)
+                        <article class="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-surface/50 p-6">
+                            <p class="text-base leading-relaxed text-ink">
+                                &ldquo;{{ $testimonial->quote }}&rdquo;
+                            </p>
+
+                            <div class="mt-6 flex items-center gap-3 border-t border-slate-200 pt-4">
+                                @if ($testimonial->photo_path)
+                                    <img
+                                        src="{{ asset('storage/' . $testimonial->photo_path) }}"
+                                        alt="Foto {{ $testimonial->name }}"
+                                        class="h-12 w-12 shrink-0 rounded-full object-cover"
+                                    >
+                                @else
+                                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-white" aria-hidden="true">
+                                        {{ strtoupper(substr(preg_replace('/^\[DUMMY\]\s*/', '', $testimonial->name), 0, 1)) }}
+                                    </div>
+                                @endif
+                                <div>
+                                    <p class="font-bold text-secondary">{{ $testimonial->name }}</p>
+                                    <p class="text-sm text-muted">
+                                        {{ $testimonial->program_name }}
+                                        @if ($testimonial->batch_year)
+                                            &bull; {{ $testimonial->batch_year }}
+                                        @endif
+                                    </p>
+                                    @if ($testimonial->placement)
+                                        <p class="text-xs text-muted">{{ $testimonial->placement }}</p>
+                                    @endif
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </section>
+
+    {{-- 7. FAQ Ringkas (Latar Surface) --}}
+    <section class="bg-surface py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-2xl">
+                    <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Pertanyaan yang Sering Diajukan</h2>
+                    <p class="mt-2 text-base text-muted">
+                        Jawaban singkat seputar syarat, biaya, kesehatan, dan durasi pelatihan.
+                    </p>
+                </div>
+                <x-ui.button :href="route('faq')" variant="outline" size="sm">
+                    Lihat Semua FAQ
+                </x-ui.button>
+            </div>
+
+            @if ($faqs->isNotEmpty())
+                <div class="mt-8">
+                    <x-ui.faq-accordion :items="$faqs->map(fn ($faq) => ['question' => $faq->question, 'answer' => $faq->answer])->all()" />
+                </div>
+            @endif
+        </div>
+    </section>
+
+    {{-- 8. Ajakan Daftar / CTA Penutup (Navy Dark) --}}
+    <section class="bg-navy-dark py-14 text-white sm:py-16">
+        <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+            <x-ui.batch-status :open-batch="$openBatch" theme="dark" />
+            <h2 class="mt-5 text-2xl font-extrabold text-white sm:text-3xl">
+                Siap Memulai Langkah Berkarier di Jepang?
+            </h2>
+            <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/85">
+                Periksa persyaratan terlebih dahulu atau langsung ajukan pendaftaran online untuk angkatan yang sedang dibuka.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <x-ui.button :href="route('register.placeholder')" variant="primary" size="lg">
+                    Daftar Sekarang
+                </x-ui.button>
+                <x-ui.button :href="route('requirements')" variant="outline-light" size="lg">
+                    Baca Syarat Pendaftaran
+                </x-ui.button>
+            </div>
+        </div>
+    </section>
+</x-layouts.public>

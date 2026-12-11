@@ -1,24 +1,33 @@
 @props([
-    'registerUrl' => '#daftar',
+    'registerUrl' => null,
 ])
 
 @php
-    $navLinks = [
-        ['label' => 'Beranda', 'href' => url('/')],
-        ['label' => 'Program', 'href' => '#program'],
-        ['label' => 'Alur', 'href' => '#alur'],
-        ['label' => 'Biaya', 'href' => '#biaya'],
-        ['label' => 'FAQ', 'href' => '#faq'],
-        ['label' => 'Kontak', 'href' => '#kontak'],
+    $registerHref = $registerUrl ?? route('register.placeholder');
+
+    $primaryLinks = [
+        ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
+        ['label' => 'Profil', 'href' => route('profile'), 'active' => request()->routeIs('profile')],
+        ['label' => 'Program', 'href' => route('programs.index'), 'active' => request()->routeIs('programs.*')],
+        ['label' => 'Alumni', 'href' => route('alumni'), 'active' => request()->routeIs('alumni')],
     ];
 
+    $infoLinks = [
+        ['label' => 'Syarat', 'href' => route('requirements'), 'active' => request()->routeIs('requirements')],
+        ['label' => 'Alur Pendaftaran', 'href' => route('flow'), 'active' => request()->routeIs('flow')],
+        ['label' => 'Biaya', 'href' => route('cost'), 'active' => request()->routeIs('cost')],
+        ['label' => 'FAQ', 'href' => route('faq'), 'active' => request()->routeIs('faq')],
+    ];
+
+    $infoActive = request()->routeIs('requirements', 'flow', 'cost', 'faq');
+    $contactActive = request()->routeIs('contact');
     $logoExists = file_exists(public_path('images/logo.png'));
 @endphp
 
 <header class="sticky top-0 z-40 bg-secondary text-white shadow-md">
     <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6" aria-label="Navigasi Utama">
         {{-- Logo & Nama LPK --}}
-        <a href="{{ url('/') }}" class="flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-white/80 rounded-lg">
+        <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/80">
             @if ($logoExists)
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-xs">
                     <img
@@ -39,21 +48,76 @@
         </a>
 
         {{-- Menu Desktop --}}
-        <div class="hidden items-center gap-6 lg:flex">
-            <ul class="flex items-center gap-5 text-sm font-medium">
-                @foreach ($navLinks as $link)
+        <div class="hidden items-center gap-5 lg:flex">
+            <ul class="flex items-center gap-2 text-sm font-medium">
+                @foreach ($primaryLinks as $link)
                     <li>
                         <a
                             href="{{ $link['href'] }}"
-                            class="rounded-md px-2 py-1.5 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+                            @class([
+                                'rounded-md px-2.5 py-1.5 transition-colors',
+                                'bg-white/15 font-semibold text-white' => $link['active'],
+                                'text-white/90 hover:bg-white/10 hover:text-white' => ! $link['active'],
+                            ])
                         >
                             {{ $link['label'] }}
                         </a>
                     </li>
                 @endforeach
+
+                {{-- Dropdown Informasi --}}
+                <li class="relative" id="info-dropdown-wrapper">
+                    <button
+                        type="button"
+                        id="info-dropdown-toggle"
+                        aria-expanded="false"
+                        aria-controls="info-dropdown-menu"
+                        @class([
+                            'inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1.5 transition-colors',
+                            'bg-white/15 font-semibold text-white' => $infoActive,
+                            'text-white/90 hover:bg-white/10 hover:text-white' => ! $infoActive,
+                        ])
+                    >
+                        <span>Informasi</span>
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div
+                        id="info-dropdown-menu"
+                        class="absolute left-0 mt-2 hidden w-52 rounded-xl border border-slate-200 bg-white py-2 text-ink shadow-lg"
+                    >
+                        @foreach ($infoLinks as $item)
+                            <a
+                                href="{{ $item['href'] }}"
+                                @class([
+                                    'block px-4 py-2 text-sm transition-colors',
+                                    'bg-surface font-semibold text-secondary' => $item['active'],
+                                    'text-ink hover:bg-surface hover:text-secondary' => ! $item['active'],
+                                ])
+                            >
+                                {{ $item['label'] }}
+                            </a>
+                        @endforeach
+                    </div>
+                </li>
+
+                <li>
+                    <a
+                        href="{{ route('contact') }}"
+                        @class([
+                            'rounded-md px-2.5 py-1.5 transition-colors',
+                            'bg-white/15 font-semibold text-white' => $contactActive,
+                            'text-white/90 hover:bg-white/10 hover:text-white' => ! $contactActive,
+                        ])
+                    >
+                        Kontak
+                    </a>
+                </li>
             </ul>
 
-            <x-ui.button :href="$registerUrl" variant="primary" size="sm">
+            <x-ui.button :href="$registerHref" variant="primary" size="sm">
                 Daftar Sekarang
             </x-ui.button>
         </div>
@@ -76,17 +140,50 @@
     {{-- Menu Mobile --}}
     <div id="mobile-menu" class="hidden border-t border-white/15 bg-navy-dark lg:hidden">
         <div class="mx-auto max-w-6xl space-y-1 px-4 py-4 sm:px-6">
-            @foreach ($navLinks as $link)
+            @foreach ($primaryLinks as $link)
                 <a
                     href="{{ $link['href'] }}"
-                    class="block rounded-lg px-3 py-2.5 text-base font-medium text-white/90 hover:bg-white/10 hover:text-white"
+                    @class([
+                        'block rounded-lg px-3 py-2.5 text-base font-medium',
+                        'bg-white/15 text-white' => $link['active'],
+                        'text-white/90 hover:bg-white/10 hover:text-white' => ! $link['active'],
+                    ])
                 >
                     {{ $link['label'] }}
                 </a>
             @endforeach
 
+            <div class="pt-1">
+                <p class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/60">Informasi</p>
+                <div class="space-y-1 pl-2">
+                    @foreach ($infoLinks as $item)
+                        <a
+                            href="{{ $item['href'] }}"
+                            @class([
+                                'block rounded-lg px-3 py-2 text-base font-medium',
+                                'bg-white/15 text-white' => $item['active'],
+                                'text-white/85 hover:bg-white/10 hover:text-white' => ! $item['active'],
+                            ])
+                        >
+                            {{ $item['label'] }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+
+            <a
+                href="{{ route('contact') }}"
+                @class([
+                    'block rounded-lg px-3 py-2.5 text-base font-medium',
+                    'bg-white/15 text-white' => $contactActive,
+                    'text-white/90 hover:bg-white/10 hover:text-white' => ! $contactActive,
+                ])
+            >
+                Kontak
+            </a>
+
             <div class="pt-3">
-                <x-ui.button :href="$registerUrl" variant="primary" class="w-full">
+                <x-ui.button :href="$registerHref" variant="primary" class="w-full">
                     Daftar Sekarang
                 </x-ui.button>
             </div>
@@ -96,13 +193,39 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const toggle = document.getElementById('mobile-menu-toggle');
-        const menu = document.getElementById('mobile-menu');
-        if (!toggle || !menu) return;
+        // Toggle menu hamburger mobile
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileToggle.setAttribute('aria-expanded', String(!isHidden));
+            });
+        }
 
-        toggle.addEventListener('click', () => {
-            const isHidden = menu.classList.toggle('hidden');
-            toggle.setAttribute('aria-expanded', String(!isHidden));
-        });
+        // Toggle dropdown Informasi di desktop
+        const infoToggle = document.getElementById('info-dropdown-toggle');
+        const infoMenu = document.getElementById('info-dropdown-menu');
+        const infoWrapper = document.getElementById('info-dropdown-wrapper');
+        if (infoToggle && infoMenu && infoWrapper) {
+            infoToggle.addEventListener('click', () => {
+                const isHidden = infoMenu.classList.toggle('hidden');
+                infoToggle.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!infoWrapper.contains(event.target)) {
+                    infoMenu.classList.add('hidden');
+                    infoToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    infoMenu.classList.add('hidden');
+                    infoToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
     });
 </script>
