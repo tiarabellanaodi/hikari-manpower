@@ -250,6 +250,103 @@ class SawService
     }
 
     /**
+     * Memuat ulang snapshot hasil ranking SAW yang sudah tersimpan di database
+     * untuk satu angkatan (termasuk pendaftar yang statusnya sudah diputuskan menjadi
+     * accepted atau rejected setelah ranking dihitung), beserta matriks keputusan dan normalisasinya.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function getRankedSnapshot(Batch $batch): ?array
+    {
+        $rankedApplicants = Applicant::with(['program', 'scores'])
+            ->where('batch_id', $batch->id)
+            ->whereNotNull('saw_rank')
+            ->orderBy('saw_rank')
+            ->get();
+
+        if ($rankedApplicants->isEmpty()) {
+            return null;
+        }
+
+        $criteria = Criterion::where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        $decisionMatrix = [];
+        foreach ($rankedApplicants as $applicant) {
+            $scoresByCriterion = $applicant->scores->keyBy('criterion_id');
+            $row = [];
+
+            foreach ($criteria as $criterion) {
+                $existing = $scoresByCriterion->get($criterion->id);
+                if ($existing !== null) {
+                    $row[$criterion->id] = (float) $existing->value;
+                } elseif ($criterion->input_source === 'auto') {
+                    $row[$criterion->id] = $this->resolveAutoCriterionValue($applicant, $criterion);
+                } else {
+                    $row[$criterion->id] = 0.0;
+                }
+            }
+
+            $decisionMatrix[$applicant->id] = $row;
+        }
+
+        $extrema = [];
+        foreach ($criteria as $criterion) {
+            $columnValues = collect($decisionMatrix)->pluck($criterion->id);
+            $extrema[$criterion->id] = [
+                'max' => (float) $columnValues->max(),
+                'min' => (float) $columnValues->min(),
+            ];
+        }
+
+        $normalizedMatrix = [];
+        foreach ($rankedApplicants as $applicant) {
+            $normRow = [];
+
+            foreach ($criteria as $criterion) {
+                $x = $decisionMatrix[$applicant->id][$criterion->id];
+                $max = $extrema[$criterion->id]['max'];
+                $min = $extrema[$criterion->id]['min'];
+
+                if ($criterion->type === 'benefit') {
+                    $r = $max > 0.0 ? ($x / $max) : 0.0;
+                } else {
+                    $r = ($x > 0.0 && $min > 0.0) ? ($min / $x) : 0.0;
+                }
+
+                $normRow[$criterion->id] = round($r, 6);
+            }
+
+            $normalizedMatrix[$applicant->id] = $normRow;
+        }
+
+        $rankings = [];
+        foreach ($rankedApplicants as $applicant) {
+            $rank = (int) $applicant->saw_rank;
+            $rankings[] = [
+                'rank' => $rank,
+                'applicant' => $applicant,
+                'applicant_id' => $applicant->id,
+                'saw_score' => (float) $applicant->saw_score,
+                'within_quota' => $rank <= $batch->quota,
+            ];
+        }
+
+        return [
+            'status' => 'ok',
+            'message' => 'Menampilkan hasil ranking terakhir yang tersimpan.',
+            'batch' => $batch,
+            'criteria' => $criteria,
+            'decision_matrix' => $decisionMatrix,
+            'normalized_matrix' => $normalizedMatrix,
+            'extrema' => $extrema,
+            'rankings' => $rankings,
+            'incomplete_count' => 0,
+        ];
+    }
+
+    /**
      * Menghitung nilai mentah untuk kriteria otomatis dari data pendaftar dan config/saw.php.
      */
     private function resolveAutoCriterionValue(Applicant $applicant, Criterion $criterion): float
@@ -264,11 +361,11 @@ class SawService
             return (float) ($educationMap[$applicant->education_level] ?? 0);
         }
 
-        // Kriteria Usia (C4): usia dalam tahun saat tanggal pendaftaran (cost)
+        // Kriteria Usia (C4): usia dalam tahun penuh saat tanggal pendaftaran (cost)
         if ($code === 'C4' || str_contains($nameLower, 'usia')) {
             $registeredAt = $applicant->created_at ?? now();
 
-            return (float) Carbon::parse($applicant->birth_date)->diffInYears($registeredAt);
+            return (float) (int) floor(Carbon::parse($applicant->birth_date)->diffInYears($registeredAt));
         }
 
         return 0.0;

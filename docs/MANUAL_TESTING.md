@@ -34,3 +34,36 @@ php artisan db:seed --class=DummyApplicantSeeder
    - Klik **Lanjut** → tombol menampilkan spinner + *"Memproses..."* dan nonaktif sementara hingga validasi/perpindahan langkah selesai.
    - Pada Langkah 5, centang persetujuan lalu klik **Kirim Pendaftaran** → muncul overlay layar penuh semi-transparan dengan spinner, pesan *"Mengirim data pendaftaran, mohon tunggu dan jangan tutup halaman ini..."*, serta penekanan waktu unggah berkas di jaringan HP; seluruh tombol dinonaktifkan agar tidak bisa diklik ganda.
    - Jika terjadi error validasi server (mis. NIK ganda) → halaman memuat ulang tanpa overlay, tombol kembali aktif, dan langsung diarahkan ke langkah yang bermasalah.
+
+---
+
+## Skenario Pengujian Langkah 6 (Input Nilai, Ranking SAW, Ekspor Excel, & Hak Akses HR)
+
+### Persiapan Data Uji SAW
+```bash
+php artisan db:seed --class=DummySawSeeder
+```
+*(Opsional: ubah kuota angkatan dummy di `/admin/batches` menjadi `5` agar garis pemisah batas kuota terlihat jelas antara peringkat #5 dan #6.)*
+
+10. **Input Nilai HR & Validasi Rentang (`/admin/score-input`)**
+    - Login sebagai **Admin** atau **HR** → buka **Seleksi SAW → Input Nilai** → pilih angkatan dummy.
+    - Pastikan hanya pendaftar berstatus `passed_filter` yang tampil (8 pendaftar lengkap berstatus **Lengkap**, 1 pendaftar `HMP-2026-8011` berstatus **Belum lengkap**; 2 pendaftar `ineligible` dan 1 pendaftar `rejected` MCU tidak tampil).
+    - Coba isi nilai Psikotes di luar rentang (mis. `120`) lalu klik **Simpan** → ditolak dengan notifikasi error rentang nilai.
+    - Ubah nilai salah satu pendaftar setelah ranking pernah dihitung → banner **"Ranking Perlu Dihitung Ulang"** muncul.
+11. **MCU "Tidak Layak" Menggugurkan Pendaftar (`/admin/score-input`)**
+    - Pilih **"Tidak layak (Gugur)"** pada kolom MCU untuk salah satu pendaftar lalu klik **Simpan**.
+    - Harapan: muncul pop-up konfirmasi; setelah dikonfirmasi, pendaftar hilang dari daftar Input Nilai, status berubah menjadi **Ditolak** dengan `admin_notes = "Tidak layak MCU"` di `/admin/applicants`, dan tidak ikut perankingan SAW.
+12. **Perankingan SAW & Validasi Total Bobot 100% (`/admin/saw-ranking`)**
+    - Ubah salah satu bobot di `/admin/criteria` (login Admin) sehingga total ≠ 100% → buka `/admin/saw-ranking` → muncul peringatan merah dan tombol **Hitung Ranking** nonaktif / ditolak.
+    - Kembalikan total bobot ke 100% → klik **Hitung Ranking** → tampil 4 tabel: **Hasil Peringkat** (dengan garis batas kuota), **Matriks Keputusan (X)**, **Matriks Normalisasi (R)**, dan **Bobot & Kriteria**, plus **waktu terakhir dihitung**.
+    - Cocokkan skor `HMP-2026-8001` s.d. `HMP-2026-8005` dengan perhitungan manual di `docs/contoh-saw.md` (harus identik hingga 6 desimal).
+    - Pastikan `HMP-2026-8011` (belum lengkap), `HMP-2026-8009`/`8010` (`ineligible`), dan `HMP-2026-8012` (`Tidak layak MCU`) tidak muncul di tabel ranking.
+13. **Keputusan Akhir & Catatan Admin/HR (`/admin/saw-ranking`)**
+    - Uji tombol **Terima** / **Tolak** pada satu baris serta isi catatan admin → status dan catatan tersimpan.
+    - Uji tombol **Pilih Semua Dalam Kuota** → isi catatan massal → klik **Tandai Diterima** → seluruh peserta terpilih berubah status menjadi `accepted` (cek juga di `/cek-status` bahwa status pendaftar berubah menjadi **Diterima**).
+14. **Ekspor Excel (Daftar Pendaftar & Hasil Ranking SAW)**
+    - Di `/admin/applicants`, pasang filter (mis. angkatan / program / status) lalu klik **Ekspor Excel** → file `.xlsx` terunduh tanpa error 500, berisi sheet `Daftar Pendaftar`, kolom **NIK (Disamarkan)** hanya menampilkan 4 digit terakhir (format `************XXXX`), dan tidak ada kolom atau tautan berkas KTP/KK.
+    - Di `/admin/saw-ranking`, klik **Ekspor Ranking Excel** → file `.xlsx` terunduh tanpa error 500, berisi 4 sheet terpisah: `Skor Akhir & Peringkat`, `Matriks Keputusan (X)`, `Matriks Normalisasi (R)`, dan `Bobot & Kriteria`; nilai usia berupa bilangan bulat tahun, NIK tersamarkan, tanpa data KTP/KK, dan skor akhir cocok dengan tabel di layar serta rumus Excel di `docs/contoh-saw.md`.
+15. **Pembatasan Hak Akses Role HR**
+    - Login sebagai **HR** (`hr@hikari.test` / `password`) → pastikan sidebar hanya menampilkan **Pendaftar**, **Input Nilai**, dan **Ranking SAW** (HR dapat melihat detail pendaftar, mengunduh berkas privat, mengisi nilai, menghitung ranking, mengubah keputusan, dan mengekspor Excel).
+    - Coba akses langsung `/admin/criteria`, `/admin/site-settings`, `/admin/programs`, `/admin/batches`, `/admin/staff-members` sebagai HR → seluruhnya ditolak (`403 Forbidden`).

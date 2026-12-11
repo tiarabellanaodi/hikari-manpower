@@ -42,6 +42,11 @@
 - `app/Services/SawService.php`: layanan perhitungan SAW murni (matriks keputusan X + simpan nilai otomatis dengan `scored_by = null`, normalisasi benefit/cost aman pembagi 0, skor preferensi `V`, urutan menurun + tie-break pendaftar lebih awal, simpan `saw_score` 6 desimal & `saw_rank`, dan penanda `saw_calculated_at` / `saw_needs_recalculation` pada `batches`).
 - Halaman Filament **Input Nilai** (`/admin/score-input`, grup `Seleksi SAW`) untuk Admin dan HR: pemilih angkatan, tabel pendaftar `passed_filter`, input nilai kriteria manual aktif dengan validasi rentang `min_score–max_score`, indikator `Lengkap / Belum lengkap`, pilihan MCU `"Tidak layak"` dengan pop-up konfirmasi yang otomatis mengubah status pendaftar menjadi `rejected` (`admin_notes = "Tidak layak MCU"`), serta peringatan `"Ranking Perlu Dihitung Ulang"` bila nilai diubah setelah ranking pernah dihitung.
 
+## Langkah 6B — Halaman Ranking SAW, Ekspor Excel, & Data Uji (Selesai)
+- Pemasangan `maatwebsite/excel` `v4.0.7` (kompatibel dengan PHP 8.4.28, Laravel 13.46.0, Filament v5.12.5).
+- Halaman Filament **Ranking SAW** (`/admin/saw-ranking`, grup `Seleksi SAW`) untuk Admin dan HR: pemilih angkatan, status total bobot aktif + peringatan merah jika ≠ 100%, tombol **Hitung Ranking** (`SawService`), waktu terakhir dihitung, tabel peringkat dengan penanda & garis batas kuota, Matriks Keputusan (X), Matriks Normalisasi (R), tabel Bobot & Kriteria, serta aksi keputusan akhir (`accepted`/`rejected`) satuan maupun massal beserta `admin_notes`.
+- Dua ekspor Excel (`app/Exports/ApplicantsExport.php` dan `app/Exports/SawRankingExport.php` 4 sheet terpisah) dengan NIK disamarkan (hanya 4 digit terakhir) dan tanpa berkas KTP/KK; tombol ekspor tersedia di `/admin/applicants` dan `/admin/saw-ranking`.
+- Seeder uji `DummySawSeeder` (8 lengkap, 2 `ineligible`, 1 belum lengkap, 1 `Tidak layak MCU`), contoh perhitungan manual `docs/contoh-saw.md`, dan pembaruan skenario pengujian di `docs/MANUAL_TESTING.md`.
+
 ## Tahap Berikutnya (Belum Dikerjakan)
-- Halaman Ranking SAW (matriks keputusan, normalisasi, skor akhir, batas kuota, tombol Hitung Ranking) dan ekspor pendaftar & ranking ke Excel.
 - SEO lanjutan (Open Graph, `sitemap.xml`, `robots.txt`).
