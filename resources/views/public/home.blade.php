@@ -38,7 +38,7 @@
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-4">
-                <x-ui.button :href="route('register.placeholder')" variant="primary" size="lg">
+                <x-ui.button :href="route('register.index')" variant="primary" size="lg">
                     Daftar Sekarang
                 </x-ui.button>
 
@@ -123,7 +123,7 @@
                         :duration="$program->duration"
                         :is-registrable="$program->is_registrable"
                         :detail-url="route('programs.show', $program)"
-                        :register-url="$program->is_registrable ? route('register.placeholder', ['program' => $program->slug]) : null"
+                        :register-url="$program->is_registrable ? route('register.index', ['program' => $program->slug]) : null"
                     />
                 @endforeach
             </div>
@@ -266,7 +266,7 @@
                 Periksa persyaratan terlebih dahulu atau langsung ajukan pendaftaran online untuk angkatan yang sedang dibuka.
             </p>
             <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <x-ui.button :href="route('register.placeholder')" variant="primary" size="lg">
+                <x-ui.button :href="route('register.index')" variant="primary" size="lg">
                     Daftar Sekarang
                 </x-ui.button>
                 <x-ui.button :href="route('requirements')" variant="outline-light" size="lg">

@@ -23,7 +23,7 @@
                         :duration="$program->duration"
                         :is-registrable="$program->is_registrable"
                         :detail-url="route('programs.show', $program)"
-                        :register-url="$program->is_registrable ? route('register.placeholder', ['program' => $program->slug]) : null"
+                        :register-url="$program->is_registrable ? route('register.index', ['program' => $program->slug]) : null"
                     />
                 @endforeach
             </div>

@@ -107,7 +107,7 @@
                 Pelajari program pelatihan yang tersedia atau langsung ajukan pendaftaran online.
             </p>
             <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
-                <x-ui.button :href="route('register.placeholder')" variant="primary" size="lg">
+                <x-ui.button :href="route('register.index')" variant="primary" size="lg">
                     Daftar Sekarang
                 </x-ui.button>
                 <x-ui.button :href="route('programs.index')" variant="outline-light" size="lg">

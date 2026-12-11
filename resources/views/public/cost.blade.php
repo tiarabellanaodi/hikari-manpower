@@ -32,7 +32,7 @@
                         Tanya Biaya via WhatsApp
                     </x-ui.button>
                 @endif
-                <x-ui.button :href="route('register.placeholder')" variant="primary">
+                <x-ui.button :href="route('register.index')" variant="primary">
                     Daftar Sekarang
                 </x-ui.button>
             </div>

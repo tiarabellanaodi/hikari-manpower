@@ -72,7 +72,7 @@
             </ul>
 
             <div class="mt-8 flex flex-wrap gap-3">
-                <x-ui.button :href="route('register.placeholder')" variant="primary">
+                <x-ui.button :href="route('register.index')" variant="primary">
                     Daftar Sekarang
                 </x-ui.button>
                 <x-ui.button :href="route('flow')" variant="outline">

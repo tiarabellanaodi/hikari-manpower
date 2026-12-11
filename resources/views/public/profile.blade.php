@@ -52,7 +52,7 @@
                         <x-ui.button :href="route('programs.index')" variant="secondary" class="w-full">
                             Lihat Program
                         </x-ui.button>
-                        <x-ui.button :href="route('register.placeholder')" variant="primary" class="w-full">
+                        <x-ui.button :href="route('register.index')" variant="primary" class="w-full">
                             Daftar Sekarang
                         </x-ui.button>
                     </div>

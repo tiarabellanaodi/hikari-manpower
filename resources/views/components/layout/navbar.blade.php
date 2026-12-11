@@ -3,7 +3,7 @@
 ])
 
 @php
-    $registerHref = $registerUrl ?? route('register.placeholder');
+    $registerHref = $registerUrl ?? route('register.index');
 
     $primaryLinks = [
         ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
@@ -17,9 +17,10 @@
         ['label' => 'Alur Pendaftaran', 'href' => route('flow'), 'active' => request()->routeIs('flow')],
         ['label' => 'Biaya', 'href' => route('cost'), 'active' => request()->routeIs('cost')],
         ['label' => 'FAQ', 'href' => route('faq'), 'active' => request()->routeIs('faq')],
+        ['label' => 'Cek Status', 'href' => route('status.index'), 'active' => request()->routeIs('status.*')],
     ];
 
-    $infoActive = request()->routeIs('requirements', 'flow', 'cost', 'faq');
+    $infoActive = request()->routeIs('requirements', 'flow', 'cost', 'faq', 'status.*');
     $contactActive = request()->routeIs('contact');
     $logoExists = file_exists(public_path('images/logo.png'));
 @endphp

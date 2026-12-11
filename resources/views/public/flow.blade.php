@@ -23,7 +23,7 @@
                     Peserta yang lolos penyaringan awal (Tahap 1) akan dinilai oleh tim HR LPK berdasarkan kriteria yang telah ditetapkan (seperti pendidikan, hasil psikotes, wawancara, kesiapan biaya, domisili, dan usia), kemudian diranking per angkatan menggunakan metode <strong>Simple Additive Weighting (SAW)</strong> sesuai kapasitas kuota angkatan.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-3">
-                    <x-ui.button :href="route('register.placeholder')" variant="primary">
+                    <x-ui.button :href="route('register.index')" variant="primary">
                         Daftar Sekarang
                     </x-ui.button>
                     <x-ui.button :href="route('requirements')" variant="outline">

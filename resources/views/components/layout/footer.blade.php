@@ -56,6 +56,7 @@
                     <li><a href="{{ route('flow') }}" class="hover:text-white hover:underline">Alur Pendaftaran</a></li>
                     <li><a href="{{ route('cost') }}" class="hover:text-white hover:underline">Informasi Biaya</a></li>
                     <li><a href="{{ route('faq') }}" class="hover:text-white hover:underline">FAQ</a></li>
+                    <li><a href="{{ route('status.index') }}" class="hover:text-white hover:underline">Cek Status</a></li>
                     <li><a href="{{ route('contact') }}" class="hover:text-white hover:underline">Kontak</a></li>
                 </ul>
             </div>

@@ -90,7 +90,7 @@
                         </div>
 
                         <div class="mt-6 flex flex-col gap-3">
-                            <x-ui.button :href="route('register.placeholder', ['program' => $program->slug])" variant="primary" class="w-full">
+                            <x-ui.button :href="route('register.index', ['program' => $program->slug])" variant="primary" class="w-full">
                                 Daftar Sekarang
                             </x-ui.button>
                             @if ($whatsappUrl)
@@ -128,7 +128,7 @@
                             :duration="$other->duration"
                             :is-registrable="$other->is_registrable"
                             :detail-url="route('programs.show', $other)"
-                            :register-url="$other->is_registrable ? route('register.placeholder', ['program' => $other->slug]) : null"
+                            :register-url="$other->is_registrable ? route('register.index', ['program' => $other->slug]) : null"
                         />
                     @endforeach
                 </div>

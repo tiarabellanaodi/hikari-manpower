@@ -29,7 +29,13 @@
 - Komponen `x-ui.page-hero` dengan latar gambar & overlay navy diterapkan di seluruh halaman publik non-beranda (Profil, Program daftar & detail, Alumni, Syarat, Alur, Biaya, FAQ, Kontak), dengan pengaturan upload gambar header (`page_hero_default` dan per halaman) di tab **Gambar Header** pada Pengaturan Situs serta `hero_image` pada tab **Profil LPK**.
 - Seeder data dummy (`BatchSeeder`, `FaqSeeder`, `TestimonialSeeder`, `StaffMemberSeeder`, plus kunci gambar header di `SiteSettingSeeder`).
 
+## Langkah 5 — Form Pendaftaran, Filter Tahap 1, Upload Berkas, & Cek Status (Selesai)
+- Service `app/Services/ApplicantFilterService.php`: filter otomatis Tahap 1 di server (usia 18–30 tahun per tanggal daftar, pendidikan minimal setara SMA, 4 pernyataan kesehatan awal), generator kode pendaftaran unik `HMP-TAHUN-URUTAN`, serta penyamaran nama untuk cek status.
+- Form pendaftaran multi-langkah (`/daftar`, `RegistrationController`, `StoreApplicantRequest`): 5 langkah dengan indikator progres, validasi per langkah berbahasa Indonesia, angkatan otomatis mengambil angkatan `open` terbaru (menampilkan *"Pendaftaran belum dibuka"* bila tidak ada), pencegahan NIK ganda per angkatan, honeypot, rate limit (`throttle:5,1`), upload 5 berkas ke disk privat (`local`) dengan nama file acak dalam satu `DB::transaction`, serta halaman hasil (`/daftar/hasil`) dengan pesan netral dan arahan ke Job Matching bila usia > 30 tahun.
+- Halaman `/cek-status` (`StatusCheckController`, `throttle:10,1`): pencarian berdasarkan kode pendaftaran + tanggal lahir, menampilkan nama samar, program, dan timeline status sederhana tanpa membocorkan field yang salah.
+- Tombol "Daftar Sekarang" diarahkan ke `/daftar` dan tautan "Cek Status" ditambahkan di navbar (dropdown Informasi & mobile) serta footer.
+- Seeder pengujian manual `DummyApplicantSeeder` dan panduan `docs/MANUAL_TESTING.md`.
+
 ## Tahap Berikutnya (Belum Dikerjakan)
-- Formulir pendaftaran multi-langkah (`/daftar`) + filter otomatis Tahap 1 + upload berkas privat + cek status (`/cek-status`).
 - Input nilai HR, `app/Services/SawService.php`, perhitungan ranking SAW (matriks keputusan, normalisasi, skor akhir), dan ekspor Excel.
 - SEO lanjutan (Open Graph, `sitemap.xml`, `robots.txt`).

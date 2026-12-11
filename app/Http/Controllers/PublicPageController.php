@@ -154,14 +154,6 @@ class PublicPageController extends Controller
     }
 
     /**
-     * Placeholder sementara untuk halaman form pendaftaran (/daftar).
-     */
-    public function registerPlaceholder(): View
-    {
-        return view('public.register-placeholder', $this->sharedData());
-    }
-
-    /**
      * Data bersama yang diambil dari database untuk seluruh halaman publik.
      *
      * @return array<string, mixed>
