@@ -36,7 +36,7 @@ Program yang bisa didaftar lewat website: **Magang, Tokutei Ginou (TG), Engineer
 - Normalisasi: benefit `r = x / max(x)`; cost `r = min(x) / x`.
 - Skor akhir: `V = Σ (bobot × r)`.
 - Kriteria, tipe (benefit/cost), skala nilai, dan bobot **BELUM final** (menunggu HR LPK). Simpan di tabel database yang dapat diubah dari panel admin, JANGAN hardcode. Validasi total bobot = 100%.
-- Isi awal (seeder) hanya contoh, beri komentar `CONTOH, MENUNGGU KONFIRMASI HR`: pendidikan, nilai psikotes, nilai wawancara, kesiapan biaya, domisili, usia (cost).
+- Isi awal (seeder) hanya contoh, beri komentar `CONTOH, MENUNGGU KONFIRMASI HR` (5 kriteria aktif, total bobot 100%): `C1` Pendidikan (benefit, 10%, auto), `C2` Psikotes (benefit, 15%, manual), `C3` Wawancara (benefit, 15%, manual), `C4` Usia (cost, 25%, auto), dan `C5` MCU (benefit, 35%, manual; skala 3–5, hasil "Tidak layak" otomatis menggugurkan pendaftar dengan status `rejected` dan catatan `"Tidak layak MCU"`). Pelaksanaan MCU resmi tetap dilakukan LPK di luar sistem.
 - Logika SAW ditulis dalam satu service class terpisah (`app/Services/SawService.php`), tanpa dicampur dengan controller.
 - Hasil ranking harus menampilkan matriks keputusan, matriks normalisasi, dan skor akhir supaya bisa dibandingkan dengan hitungan manual.
 - Ranking dihitung per angkatan, dengan penanda batas kuota.

@@ -15,6 +15,8 @@ class Batch extends Model
         'registration_close_at',
         'status',
         'description',
+        'saw_calculated_at',
+        'saw_needs_recalculation',
     ];
 
     protected function casts(): array
@@ -23,6 +25,8 @@ class Batch extends Model
             'quota' => 'integer',
             'registration_open_at' => 'date',
             'registration_close_at' => 'date',
+            'saw_calculated_at' => 'datetime',
+            'saw_needs_recalculation' => 'boolean',
         ];
     }
 

@@ -36,6 +36,12 @@
 - Tombol "Daftar Sekarang" diarahkan ke `/daftar` dan tautan "Cek Status" ditambahkan di navbar (dropdown Informasi & mobile) serta footer.
 - Seeder pengujian manual `DummyApplicantSeeder` dan panduan `docs/MANUAL_TESTING.md`.
 
+## Langkah 6A — Kriteria SAW Baru, Input Nilai HR, & SawService (Selesai)
+- Pembaruan 5 kriteria SAW (`CriterionSeeder`, tanpa `migrate:fresh`): `C1` Pendidikan (benefit, 10%, auto), `C2` Psikotes (benefit, 15%, manual), `C3` Wawancara (benefit, 15%, manual), `C4` Usia (cost, 25%, auto), dan `C5` MCU (benefit, 35%, manual; total bobot aktif 100%).
+- Konfigurasi `config/saw.php` (CONTOH, MENUNGGU KONFIRMASI HR) untuk pemetaan nilai otomatis Pendidikan (`paket_c=2`, `sma=3`, `smk=4`, `d3=4`, `s1=5`) dan opsi hasil MCU (`5`, `4`, `3`, `unfit`).
+- `app/Services/SawService.php`: layanan perhitungan SAW murni (matriks keputusan X + simpan nilai otomatis dengan `scored_by = null`, normalisasi benefit/cost aman pembagi 0, skor preferensi `V`, urutan menurun + tie-break pendaftar lebih awal, simpan `saw_score` 6 desimal & `saw_rank`, dan penanda `saw_calculated_at` / `saw_needs_recalculation` pada `batches`).
+- Halaman Filament **Input Nilai** (`/admin/score-input`, grup `Seleksi SAW`) untuk Admin dan HR: pemilih angkatan, tabel pendaftar `passed_filter`, input nilai kriteria manual aktif dengan validasi rentang `min_score–max_score`, indikator `Lengkap / Belum lengkap`, pilihan MCU `"Tidak layak"` dengan pop-up konfirmasi yang otomatis mengubah status pendaftar menjadi `rejected` (`admin_notes = "Tidak layak MCU"`), serta peringatan `"Ranking Perlu Dihitung Ulang"` bila nilai diubah setelah ranking pernah dihitung.
+
 ## Tahap Berikutnya (Belum Dikerjakan)
-- Input nilai HR, `app/Services/SawService.php`, perhitungan ranking SAW (matriks keputusan, normalisasi, skor akhir), dan ekspor Excel.
+- Halaman Ranking SAW (matriks keputusan, normalisasi, skor akhir, batas kuota, tombol Hitung Ranking) dan ekspor pendaftar & ranking ke Excel.
 - SEO lanjutan (Open Graph, `sitemap.xml`, `robots.txt`).
