@@ -40,7 +40,7 @@
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="grid gap-10 lg:grid-cols-3">
                 {{-- Deskripsi & Persyaratan --}}
-                <div class="space-y-8 lg:col-span-2">
+                <div data-reveal class="space-y-8 lg:col-span-2">
                     <div>
                         <h2 class="text-2xl font-bold text-secondary">Deskripsi Program</h2>
                         <div class="mt-4 space-y-3 text-base leading-relaxed text-ink">
@@ -73,7 +73,7 @@
                 </div>
 
                 {{-- Kartu Ringkasan & Aksi --}}
-                <aside class="h-fit rounded-2xl border border-slate-200 bg-surface p-6">
+                <aside data-reveal style="--reveal-delay: 90ms" class="card-hover h-fit rounded-2xl border border-slate-200 bg-surface p-6">
                     <h3 class="text-lg font-bold text-secondary">Ringkasan Program</h3>
 
                     <dl class="mt-4 space-y-3 text-base">
@@ -124,10 +124,12 @@
     @if ($otherPrograms->isNotEmpty())
         <section class="bg-surface py-14">
             <div class="mx-auto max-w-6xl px-4 sm:px-6">
-                <h2 class="text-2xl font-bold text-secondary">Program Lainnya</h2>
+                <h2 data-reveal class="text-2xl font-bold text-secondary">Program Lainnya</h2>
                 <div class="mt-6 grid gap-6 md:grid-cols-3">
                     @foreach ($otherPrograms as $other)
                         <x-ui.program-card
+                            data-reveal
+                            style="--reveal-delay: {{ $loop->index * 90 }}ms"
                             :name="$other->name"
                             :short-description="$other->short_description ?? \Illuminate\Support\Str::limit(strip_tags((string) $other->description), 120)"
                             :duration="$other->duration"

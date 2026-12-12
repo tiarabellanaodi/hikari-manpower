@@ -84,3 +84,16 @@ php artisan db:seed --class=DummySawSeeder
 18. **Sitemap & Robots.txt**
     - Jalankan `php artisan sitemap:generate`, lalu buka `/sitemap.xml` → pastikan seluruh halaman publik dan detail program aktif muncul, dan **tidak ada** `/admin`, `/daftar/hasil`, atau `/cek-status`.
     - Buka `/robots.txt` → pastikan memuat `Disallow: /admin`, `Disallow: /storage/private`, dan baris `Sitemap:`.
+
+---
+
+## Skenario Pengujian Animasi Ringan & Slider Alumni Beranda
+19. **Scroll Reveal, Hero/Page-Hero Entrance, & `prefers-reduced-motion`**
+    - Buka `/` serta seluruh halaman dalam (`/profil`, `/program`, `/program/magang`, `/alumni`, `/syarat`, `/alur`, `/biaya`, `/faq`, `/kontak`) → pastikan header (`page-hero` & hero beranda) menampilkan transisi halus gambar latar dan elemen teks muncul berurutan setiap kali halaman dibuka tanpa kedipan, lalu bagian konten di bawahnya muncul halus dengan `data-reveal` saat digulir.
+    - Aktifkan simulasi `prefers-reduced-motion: reduce` di DevTools browser → muat ulang halaman → seluruh konten langsung tampil tanpa animasi.
+    - Nonaktifkan JavaScript di DevTools → muat ulang halaman → seluruh konten tetap tampil penuh (tidak ada elemen tersembunyi).
+    - Buka `/daftar`, `/daftar/hasil`, `/cek-status`, dan `/admin` → pastikan tidak ada animasi header maupun scroll-reveal yang mengganggu.
+20. **Slider Alumni Beranda (`/`) vs Grid `/alumni`**
+    - Buka `/` di ukuran HP (`~390px`) → kartu alumni dapat digeser dengan jari (`scroll-snap`), lebar ~85% sehingga kartu berikutnya sedikit terlihat, scrollbar tidak tampak, dan di ujung terdapat kartu **"Lihat Semua Alumni"** menuju `/alumni`.
+    - Buka `/` di ukuran tablet (~768px: 2 kartu) dan laptop (~1280px: 3 kartu) → tombol panah kiri/kanan tampil (panah kiri nonaktif di awal, panah kanan nonaktif di ujung), titik posisi berpindah mengikuti slide aktif, dan tombol panah keyboard (`ArrowLeft`/`ArrowRight`) berfungsi saat slider difokuskan. Pastikan tidak ada autoplay.
+    - Buka `/alumni` → pastikan tetap berbentuk grid biasa (bukan slider) dengan filter per program.

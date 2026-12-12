@@ -7,6 +7,7 @@
         title="Cek Status Pendaftaran"
         subtitle="Masukkan kode pendaftaran dan tanggal lahir Anda untuk melihat perkembangan status seleksi."
         :settings="$settings"
+        :animate="false"
     />
 
     <section class="bg-surface py-12 sm:py-16">

@@ -17,7 +17,7 @@
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
             {{-- Filter Per Program --}}
             @if ($programFilters->isNotEmpty())
-                <div class="flex flex-wrap items-center gap-2.5" role="navigation" aria-label="Filter testimoni berdasarkan program">
+                <div data-reveal class="flex flex-wrap items-center gap-2.5" role="navigation" aria-label="Filter testimoni berdasarkan program">
                     <a
                         href="{{ route('alumni') }}"
                         @class([
@@ -58,7 +58,11 @@
                             $words = preg_split('/\s+/', $cleanName) ?: [];
                             $initials = strtoupper(substr($words[0] ?? 'A', 0, 1) . substr($words[1] ?? '', 0, 1));
                         @endphp
-                        <article class="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-surface/50 p-6 shadow-xs">
+                        <article
+                            data-reveal
+                            style="--reveal-delay: {{ ($loop->index % 6) * 80 }}ms"
+                            class="card-hover flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-surface/50 p-6 shadow-xs"
+                        >
                             <div>
                                 <div class="flex items-center gap-4">
                                     @if ($testimonial->photo_path)

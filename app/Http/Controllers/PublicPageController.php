@@ -25,7 +25,8 @@ class PublicPageController extends Controller
                 ->get(),
             'testimonials' => Testimonial::where('is_active', true)
                 ->orderBy('sort_order')
-                ->limit(3)
+                ->latest('id')
+                ->limit(10)
                 ->get(),
             'faqs' => Faq::where('is_active', true)
                 ->orderBy('sort_order')

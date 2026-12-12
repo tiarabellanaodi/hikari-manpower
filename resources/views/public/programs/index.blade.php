@@ -22,6 +22,8 @@
             <div class="grid gap-6 md:grid-cols-2">
                 @foreach ($programs as $program)
                     <x-ui.program-card
+                        data-reveal
+                        style="--reveal-delay: {{ $loop->index * 90 }}ms"
                         :name="$program->name"
                         :short-description="$program->short_description ?? \Illuminate\Support\Str::limit(strip_tags((string) $program->description), 160)"
                         :duration="$program->duration"
@@ -36,7 +38,7 @@
 
     <section class="bg-surface py-14">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+            <div data-reveal class="card-hover rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
                 <h2 class="text-2xl font-bold text-secondary">Catatan Usia &amp; Jalur Job Matching</h2>
                 <p class="mt-3 text-base leading-relaxed text-ink">
                     Program <strong>Magang</strong>, <strong>Tokutei Ginou (TG)</strong>, dan <strong>Engineering</strong> diperuntukkan bagi calon peserta berusia <strong>18–30 tahun</strong> dengan pendidikan minimal setara SMA/SMK.

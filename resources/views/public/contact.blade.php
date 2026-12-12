@@ -16,7 +16,7 @@
     <section class="bg-white py-14">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="grid gap-6 md:grid-cols-2">
-                <div class="rounded-2xl border border-slate-200 bg-surface/60 p-6 sm:p-8">
+                <div data-reveal style="--reveal-delay: 0ms" class="card-hover rounded-2xl border border-slate-200 bg-surface/60 p-6 sm:p-8">
                     <h2 class="text-2xl font-bold text-secondary">Informasi Kontak Resmi</h2>
                     <dl class="mt-6 space-y-4 text-base">
                         <div>
@@ -46,7 +46,7 @@
                     @endif
                 </div>
 
-                <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+                <div data-reveal style="--reveal-delay: 90ms" class="card-hover rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
                     <h2 class="text-2xl font-bold text-secondary">Media Sosial Resmi</h2>
                     <p class="mt-2 text-base text-muted">
                         Ikuti aktivitas pelatihan asrama, pelepasan peserta, dan informasi angkatan terbaru melalui kanal resmi kami.

@@ -2,7 +2,7 @@
     'items' => [],
 ])
 
-<div {{ $attributes->merge(['class' => 'divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white']) }}>
+<div data-reveal {{ $attributes->merge(['class' => 'divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white']) }}>
     @foreach ($items as $index => $item)
         <details class="group p-5" @if ($index === 0) open @endif>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-secondary hover:text-navy-dark focus:outline-none">

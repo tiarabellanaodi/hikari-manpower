@@ -4,6 +4,7 @@
     'pageKey' => null,
     'settings' => [],
     'alt' => null,
+    'animate' => true,
 ])
 
 @php
@@ -28,6 +29,7 @@
         <img
             src="{{ $heroImageUrl }}"
             alt="{{ $imageAlt }}"
+            @if ($animate) data-hero-bg @endif
             class="absolute inset-0 h-full w-full object-cover object-center"
             loading="eager"
             decoding="async"
@@ -37,21 +39,29 @@
 
     <div class="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
         @isset($top)
-            <div class="mb-4">
+            <div @if ($animate) data-hero-reveal style="--hero-delay: 0ms" @endif class="mb-4">
                 {{ $top }}
             </div>
         @endisset
 
-        <h1 class="text-3xl font-extrabold text-white sm:text-4xl">{{ $title }}</h1>
+        <h1
+            @if ($animate) data-hero-reveal style="--hero-delay: {{ isset($top) ? '90ms' : '0ms' }}" @endif
+            class="text-3xl font-extrabold text-white sm:text-4xl"
+        >
+            {{ $title }}
+        </h1>
 
         @if ($subtitle)
-            <p class="mt-3 max-w-2xl text-base leading-relaxed text-white/85">
+            <p
+                @if ($animate) data-hero-reveal style="--hero-delay: {{ isset($top) ? '180ms' : '90ms' }}" @endif
+                class="mt-3 max-w-2xl text-base leading-relaxed text-white/85"
+            >
                 {{ $subtitle }}
             </p>
         @endif
 
         @if ($slot->isNotEmpty())
-            <div class="mt-4">
+            <div @if ($animate) data-hero-reveal style="--hero-delay: {{ isset($top) ? '240ms' : '180ms' }}" @endif class="mt-4">
                 {{ $slot }}
             </div>
         @endif

@@ -7,6 +7,7 @@
         title="Hasil Pendaftaran"
         subtitle="Simpan kode pendaftaran Anda untuk mengecek perkembangan status seleksi kapan saja."
         :settings="$settings"
+        :animate="false"
     />
 
     <section class="bg-surface py-12 sm:py-16">

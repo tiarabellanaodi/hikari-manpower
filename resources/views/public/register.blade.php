@@ -10,6 +10,7 @@
         title="Formulir Pendaftaran Peserta"
         subtitle="Isi data diri, pendidikan, pernyataan kesehatan awal, dan unggah berkas persyaratan dalam 5 langkah mudah."
         :settings="$settings"
+        :animate="false"
     >
         <x-slot:top>
             <x-ui.batch-status :open-batch="$openBatch" theme="dark" />

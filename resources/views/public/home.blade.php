@@ -61,6 +61,7 @@
             <img
                 src="{{ $heroImageUrl }}"
                 alt="Pelatihan dan persiapan kerja ke Jepang di LPK Hikari Man Power Purwakarta"
+                data-hero-bg
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 loading="eager"
                 fetchpriority="high"
@@ -70,17 +71,19 @@
         @endif
         <div class="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-primary/20" aria-hidden="true"></div>
         <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-            <x-ui.batch-status :open-batch="$openBatch" theme="dark" />
+            <div data-hero-reveal style="--hero-delay: 0ms">
+                <x-ui.batch-status :open-batch="$openBatch" theme="dark" />
+            </div>
 
-            <h1 class="mt-6 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+            <h1 data-hero-reveal style="--hero-delay: 90ms" class="mt-6 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
                 Pelatihan &amp; Pemberangkatan Kerja ke Jepang Satu Pintu di Purwakarta
             </h1>
 
-            <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+            <p data-hero-reveal style="--hero-delay: 180ms" class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
                 LPK Hikari Man Power berdiri sejak 2019 dan berstatus Sending Organization (SO) resmi sejak 2020. Pelatihan bahasa dan budaya Jepang selama 6 bulan di asrama dengan proses yang jelas dan transparan.
             </p>
 
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <div data-hero-reveal style="--hero-delay: 270ms" class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <x-ui.button :href="route('register.index')" variant="primary" size="lg" class="w-full sm:w-auto">
                     Daftar Sekarang
                 </x-ui.button>
@@ -106,7 +109,7 @@
     {{-- 2. Keunggulan LPK (Latar Putih) --}}
     <section class="bg-white py-14 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="max-w-2xl">
+            <div data-reveal class="max-w-2xl">
                 <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Mengapa Memilih LPK Hikari Man Power?</h2>
                 <p class="mt-2 text-base text-muted">
                     Satu-satunya LPK pemberangkatan ke Jepang berstatus Sending Organization (SO) di Kabupaten Purwakarta.
@@ -136,7 +139,11 @@
 
             <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($advantages as $item)
-                    <div class="rounded-2xl border border-slate-200 bg-surface/60 p-6">
+                    <div
+                        data-reveal
+                        style="--reveal-delay: {{ $loop->index * 90 }}ms"
+                        class="card-hover rounded-2xl border border-slate-200 bg-surface/60 p-6"
+                    >
                         <div class="h-1.5 w-10 rounded-full bg-primary" aria-hidden="true"></div>
                         <h3 class="mt-4 text-lg font-bold text-secondary">{{ $item['title'] }}</h3>
                         <p class="mt-2 text-base leading-relaxed text-ink">{{ $item['desc'] }}</p>
@@ -144,7 +151,7 @@
                 @endforeach
             </div>
 
-            <div class="mt-8">
+            <div data-reveal class="mt-8">
                 <x-ui.button :href="route('profile')" variant="outline">
                     Pelajari Profil LPK Selengkapnya
                 </x-ui.button>
@@ -155,7 +162,7 @@
     {{-- 3. Ringkasan Program (Latar Surface) --}}
     <section class="bg-surface py-14 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div data-reveal class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-2xl">
                     <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Program Pelatihan &amp; Penyaluran</h2>
                     <p class="mt-2 text-base text-muted">
@@ -170,6 +177,8 @@
             <div class="mt-8 grid gap-6 md:grid-cols-2">
                 @foreach ($programs as $program)
                     <x-ui.program-card
+                        data-reveal
+                        style="--reveal-delay: {{ $loop->index * 90 }}ms"
                         :name="$program->name"
                         :short-description="$program->short_description ?? \Illuminate\Support\Str::limit(strip_tags((string) $program->description), 160)"
                         :duration="$program->duration"
@@ -185,7 +194,7 @@
     {{-- 4. Alur Pendaftaran Bergambar Langkah (Latar Putih) --}}
     <section class="bg-white py-14 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div data-reveal class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-2xl">
                     <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Alur Pendaftaran &amp; Seleksi</h2>
                     <p class="mt-2 text-base text-muted">
@@ -206,7 +215,7 @@
     {{-- 5. Informasi Biaya Ringkas (Latar Surface) --}}
     <section class="bg-surface py-14 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+            <div data-reveal class="card-hover rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
                 <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                     <div class="max-w-3xl">
                         <x-ui.badge variant="info">Transparansi Biaya</x-ui.badge>
@@ -225,19 +234,45 @@
         </div>
     </section>
 
-    {{-- 6. Alumni & Testimoni (Latar Putih) --}}
+    {{-- 6. Alumni & Testimoni — Slider Horizontal CSS Scroll-Snap (Latar Putih) --}}
     <section class="bg-white py-14 sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6" data-alumni-slider>
+            <div data-reveal class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-2xl">
                     <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Cerita Alumni LPK Hikari Man Power</h2>
                     <p class="mt-2 text-base text-muted">
                         Pengalaman peserta yang telah mengikuti pelatihan di asrama dan berangkat bekerja ke Jepang.
                     </p>
                 </div>
-                <x-ui.button :href="route('alumni')" variant="outline" size="sm">
-                    Lihat semua alumni
-                </x-ui.button>
+
+                <div class="flex items-center gap-2">
+                    @if ($testimonials->isNotEmpty())
+                        <button
+                            type="button"
+                            data-slider-prev
+                            aria-label="Geser cerita alumni ke kiri"
+                            class="hidden h-11 w-11 cursor-pointer items-center justify-center rounded-lg border-2 border-secondary bg-white text-secondary transition-colors hover:bg-secondary hover:text-white focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 md:inline-flex"
+                        >
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <button
+                            type="button"
+                            data-slider-next
+                            aria-label="Geser cerita alumni ke kanan"
+                            class="hidden h-11 w-11 cursor-pointer items-center justify-center rounded-lg border-2 border-secondary bg-white text-secondary transition-colors hover:bg-secondary hover:text-white focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 md:inline-flex"
+                        >
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    @endif
+
+                    <x-ui.button :href="route('alumni')" variant="outline" size="sm">
+                        Lihat semua alumni
+                    </x-ui.button>
+                </div>
             </div>
 
             @if ($testimonials->isEmpty())
@@ -245,9 +280,20 @@
                     <x-ui.alert variant="info">Belum ada testimoni alumni yang ditampilkan.</x-ui.alert>
                 </div>
             @else
-                <div class="mt-8 grid gap-6 md:grid-cols-3">
+                <div
+                    data-reveal
+                    data-slider-track
+                    tabindex="0"
+                    role="region"
+                    aria-roledescription="carousel"
+                    aria-label="Testimoni Alumni LPK Hikari Man Power"
+                    class="scrollbar-none mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:ring-offset-2 rounded-2xl"
+                >
                     @foreach ($testimonials as $testimonial)
-                        <article class="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-surface/50 p-6">
+                        <article
+                            data-slider-slide
+                            class="card-hover flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-2xl border border-slate-200 bg-surface/50 p-6 md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.833rem)]"
+                        >
                             <p class="text-base leading-relaxed text-ink">
                                 &ldquo;{{ $testimonial->quote }}&rdquo;
                             </p>
@@ -281,7 +327,26 @@
                             </div>
                         </article>
                     @endforeach
+
+                    {{-- Kartu Akhir: Tautan ke Semua Alumni --}}
+                    <article
+                        data-slider-slide
+                        class="card-hover flex w-[85%] shrink-0 snap-start flex-col items-center justify-center rounded-2xl border border-secondary/20 bg-navy-dark p-6 text-center text-white md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.833rem)]"
+                    >
+                        <p class="text-xl font-bold text-white">Lihat Semua Alumni</p>
+                        <p class="mt-2 text-base leading-relaxed text-white/85">
+                            Baca lebih banyak cerita alumni LPK Hikari Man Power berdasarkan program pelatihan.
+                        </p>
+                        <div class="mt-6">
+                            <x-ui.button :href="route('alumni')" variant="primary" size="sm">
+                                Buka Halaman Alumni
+                            </x-ui.button>
+                        </div>
+                    </article>
                 </div>
+
+                {{-- Penunjuk Posisi (Titik-Titik) --}}
+                <div class="mt-5 flex items-center justify-center gap-2" data-slider-dots aria-label="Navigasi posisi slider alumni"></div>
             @endif
         </div>
     </section>
@@ -289,7 +354,7 @@
     {{-- 7. FAQ Ringkas (Latar Surface) --}}
     <section class="bg-surface py-14 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div data-reveal class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-2xl">
                     <h2 class="text-2xl font-bold text-secondary sm:text-3xl">Pertanyaan yang Sering Diajukan</h2>
                     <p class="mt-2 text-base text-muted">
@@ -312,7 +377,7 @@
     {{-- 7B. Bagian Ringkas Cek Status Pendaftaran (Latar Putih) --}}
     <section class="bg-white py-12">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="flex flex-col gap-5 rounded-2xl border border-secondary/20 bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div data-reveal class="card-hover flex flex-col gap-5 rounded-2xl border border-secondary/20 bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
                 <div class="max-w-2xl">
                     <h2 class="text-xl font-bold text-secondary sm:text-2xl">
                         Sudah mendaftar? Cek status pendaftaran Anda

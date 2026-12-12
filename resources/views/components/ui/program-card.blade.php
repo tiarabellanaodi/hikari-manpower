@@ -7,7 +7,7 @@
     'registerUrl' => null,
 ])
 
-<article {{ $attributes->merge(['class' => 'flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md']) }}>
+<article {{ $attributes->merge(['class' => 'card-hover flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm']) }}>
     <div>
         <div class="flex flex-wrap items-center justify-between gap-2">
             @if ($isRegistrable)

@@ -21,7 +21,7 @@
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
             @include('public.partials.registration-steps')
 
-            <div class="mt-10 rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8">
+            <div data-reveal class="card-hover mt-10 rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8">
                 <h2 class="text-xl font-bold text-secondary">Penilaian Seleksi Berbasis Metode SAW</h2>
                 <p class="mt-2 text-base leading-relaxed text-ink">
                     Peserta yang lolos penyaringan awal (Tahap 1) akan dinilai oleh tim HR LPK berdasarkan kriteria yang telah ditetapkan (seperti pendidikan, hasil psikotes, wawancara, kesiapan biaya, domisili, dan usia), kemudian diranking per angkatan menggunakan metode <strong>Simple Additive Weighting (SAW)</strong> sesuai kapasitas kuota angkatan.

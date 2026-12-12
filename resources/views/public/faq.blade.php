@@ -21,7 +21,7 @@
                 <x-ui.faq-accordion :items="$faqs->map(fn ($faq) => ['question' => $faq->question, 'answer' => $faq->answer])->all()" />
             @endif
 
-            <div class="rounded-2xl border border-slate-200 bg-surface p-6 text-center sm:p-8">
+            <div data-reveal class="card-hover rounded-2xl border border-slate-200 bg-surface p-6 text-center sm:p-8">
                 <h2 class="text-xl font-bold text-secondary">Masih Ada Pertanyaan Lain?</h2>
                 <p class="mt-2 text-base text-muted">
                     Tim LPK Hikari Man Power siap membantu menjawab pertanyaan Anda secara langsung.

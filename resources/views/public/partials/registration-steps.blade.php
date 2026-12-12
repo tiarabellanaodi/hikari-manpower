@@ -35,7 +35,11 @@
 
 <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
     @foreach ($steps as $step)
-        <div class="relative flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div
+            data-reveal
+            style="--reveal-delay: {{ $loop->index * 90 }}ms"
+            class="card-hover relative flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+        >
             <div class="flex items-center justify-between">
                 <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-white">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">

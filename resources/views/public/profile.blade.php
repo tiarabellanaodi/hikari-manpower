@@ -20,14 +20,14 @@
     <section class="bg-white py-14">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="grid gap-10 lg:grid-cols-3">
-                <div class="lg:col-span-2">
+                <div data-reveal class="lg:col-span-2">
                     <h2 class="text-2xl font-bold text-secondary">Sejarah, Status SO, &amp; Visi Lembaga</h2>
                     <div class="mt-4 space-y-4 text-base leading-relaxed text-ink">
                         {!! $settings['lpk_profile'] ?? '<p>Profil LPK belum diisi melalui panel admin.</p>' !!}
                     </div>
                 </div>
 
-                <aside class="rounded-2xl border border-slate-200 bg-surface p-6">
+                <aside data-reveal style="--reveal-delay: 90ms" class="card-hover rounded-2xl border border-slate-200 bg-surface p-6">
                     <h3 class="text-lg font-bold text-secondary">Fakta Singkat LPK</h3>
                     <dl class="mt-4 space-y-4 text-base">
                         <div class="border-b border-slate-200 pb-3">
@@ -87,7 +87,11 @@
                             $words = preg_split('/\s+/', $cleanName) ?: [];
                             $initials = strtoupper(substr($words[0] ?? 'S', 0, 1) . substr($words[1] ?? '', 0, 1));
                         @endphp
-                        <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs">
+                        <article
+                            data-reveal
+                            style="--reveal-delay: {{ $loop->index * 90 }}ms"
+                            class="card-hover flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs"
+                        >
                             <div class="mx-auto">
                                 @if ($staff->photo_path)
                                     <img
