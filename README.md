@@ -1,58 +1,132 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LPK Hikari Man Power — Website Informasi & Sistem Pendaftaran Peserta (SAW)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Judul Skripsi:** *Rancang Bangun Website Informasi dan Sistem Pendaftaran Peserta Berbasis Web dengan Metode Simple Additive Weighting (SAW) pada LPK Hikari Man Power*.
 
-## About Laravel
+Aplikasi web untuk **LPK Hikari Man Power** (Purwakarta, Jawa Barat — berdiri 2019, berstatus *Sending Organization* sejak 2020) yang menyediakan informasi program pelatihan & pemberangkatan ke Jepang satu pintu, formulir pendaftaran daring dengan penyaringan awal otomatis (Tahap 1), penyimpanan berkas privat, pelacakan status pendaftaran, serta panel admin & HR untuk penilaian dan perankingan calon peserta menggunakan metode **Simple Additive Weighting (SAW)**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Website Publik (Mobile-First, Bahasa Indonesia)
+- **Beranda (`/`):** hero gambar dinamis, status pendaftaran angkatan (`Pendaftaran dibuka` / `Pendaftaran belum dibuka`), keunggulan LPK, daftar program, alur bergambar langkah, biaya ringkas, cerita alumni, FAQ ringkas, akses cepat cek status, dan footer kontak/medsos.
+- **Informasi Lembaga & Program:** `/profil` (sejarah, status SO, visi, dan **Tim Kami** dari database), `/program` & `/program/{slug}` (**Magang**, **Tokutei Ginou**, **Engineering**, serta **Job Matching** khusus halaman informasi), `/alumni` (filter per program), `/syarat`, `/alur`, `/biaya`, `/faq`, dan `/kontak`.
+- **Pendaftaran Daring 5 Langkah (`/daftar`):** indikator progres, validasi per langkah, indikator loading & overlay unggah berkas, filter otomatis Tahap 1 di server (usia 18–30 tahun, pendidikan minimal setara SMA, pernyataan kesehatan awal), pencegahan NIK ganda per angkatan, unggah 5 berkas (CV, KTP, KK, Ijazah, Transkrip) ke storage **privat**, honeypot, rate limit, dan halaman hasil (`/daftar/hasil`) dengan kode pendaftaran unik (`HMP-TAHUN-URUTAN`).
+- **Cek Status Pendaftaran (`/cek-status`):** pencarian berdasarkan kode pendaftaran + tanggal lahir, rate limit, pesan error netral, nama disamarkan, banner status besar, dan timeline sederhana.
+- **SEO Dasar:** meta tag unik per halaman, canonical URL, `noindex` untuk `/admin`/`/cek-status`/`/daftar/hasil`, Open Graph & Twitter Card, JSON-LD (`EducationalOrganization` & `BreadcrumbList`), `robots.txt`, dan `sitemap.xml` (`php artisan sitemap:generate`).
 
-## Learning Laravel
+### Panel Admin & HR (`/admin`, Filament)
+- **Role Admin (Akses Penuh):** kelola Program, Angkatan (`batches`), FAQ, Testimoni Alumni, Staf (`staff_members`), Pengaturan Situs (kontak, medsos, profil, biaya, gambar hero & gambar header halaman), Kriteria SAW (dengan pemantauan total bobot aktif 100%), Pendaftar, Input Nilai, Ranking SAW, dan Ekspor Excel.
+- **Role HR (Akses Terbatas):** hanya dapat mengakses **Pendaftar** (termasuk lihat/unduh berkas privat), **Input Nilai** (termasuk opsi MCU *Tidak layak* yang menggugurkan pendaftar dengan konfirmasi pop-up), **Ranking SAW** (hitung ranking via `SawService`, matriks keputusan, matriks normalisasi, skor akhir, batas kuota, keputusan `accepted`/`rejected`), dan **Ekspor Excel** (NIK disamarkan, tanpa berkas KTP/KK).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi & Nomor Versi Pasti
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Seluruh nomor versi di bawah diambil langsung dari lingkungan lokal, `composer.lock`, dan `package-lock.json`:
 
-## Agentic Development
+| Komponen | Versi Pasti | Sumber |
+| :--- | :--- | :--- |
+| **PHP** | `8.4.28` | Laragon (Windows) |
+| **Laravel Framework** | `v13.46.0` | `composer.lock` |
+| **Filament** | `v5.12.5` | `composer.lock` |
+| **Livewire** | `v4.4.12` | `composer.lock` |
+| **maatwebsite/excel** | `4.0.7` (`phpoffice/phpspreadsheet` `5.12.0`) | `composer.lock` |
+| **spatie/laravel-sitemap** | `8.2.0` | `composer.lock` |
+| **Tailwind CSS** | `4.3.5` (`@tailwindcss/vite` `4.3.5`) | `package-lock.json` |
+| **Vite** | `7.3.8` (`laravel-vite-plugin` `2.1.0`) | `package-lock.json` |
+| **Database** | MySQL (Laragon) | — |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Cara Instalasi Lokal (Laragon / Windows)
 
-php artisan boost:install
+1. **Clone repository & masuk ke folder proyek:**
+   ```bash
+   git clone <url-repo> hikari-manpower
+   cd hikari-manpower
+   ```
+2. **Pasang dependensi PHP dan JavaScript:**
+   ```bash
+   composer install
+   npm install
+   ```
+3. **Salin file konfigurasi lingkungan dan buat APP_KEY:**
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan `.env` untuk lokal (`APP_ENV=local`, `APP_DEBUG=true`, `APP_URL=http://hikari-manpower.test`, serta `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` MySQL lokal Anda).
+4. **Jalankan migrasi database & seeder data awal:**
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   ```
+   *(Opsional untuk pengujian lokal/UAT saja — **JANGAN** dijalankan di produksi)*:
+   ```bash
+   php artisan db:seed --class=DummyDataSeeder
+   ```
+5. **Buat symbolic link storage publik, kompilasi aset, dan buat sitemap:**
+   ```bash
+   php artisan storage:link
+   npm run build
+   php artisan sitemap:generate
+   ```
+6. **Jalankan aplikasi:** buka melalui Virtual Host Laragon (`http://hikari-manpower.test`) atau `php artisan serve`.
+
+---
+
+## Akun Demo (Hasil `UserSeeder`)
+
+> **PERINGATAN KEAMANAN:** Akun di bawah hanya untuk pengujian lokal. **WAJIB** segera ganti email dan password akun Admin serta HR sebelum aplikasi dipakai di server produksi!
+
+| Role | Email | Password | Akses |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@hikari.test` | `password` | Akses penuh seluruh menu `/admin` |
+| **HR** | `hr@hikari.test` | `password` | Pendaftar, berkas privat, Input Nilai, Ranking SAW, Ekspor Excel |
+
+---
+
+## Pemisahan Seeder (Produksi vs Pengujian)
+- **Boleh dijalankan di produksi (hanya saat instalasi pertama):**
+  - `php artisan db:seed` (`DatabaseSeeder`) → menjalankan `UserSeeder`, `ProgramSeeder`, `CriterionSeeder`, dan `SiteSettingSeeder`. Setelah itu segera ubah password akun dan lengkapi data asli LPK melalui `/admin`.
+- **HANYA untuk lokal / pengujian (JANGAN jalankan di produksi):**
+  - `php artisan db:seed --class=DummyDataSeeder` → menjalankan `BatchSeeder`, `FaqSeeder`, `TestimonialSeeder`, `StaffMemberSeeder`, `DummyApplicantSeeder`, dan `DummySawSeeder`.
+
+---
+
+## Struktur Folder Penting
+
+```text
+app/
+├── Console/Commands/GenerateSitemap.php   # Perintah artisan sitemap:generate
+├── Exports/                               # Ekspor Excel (ApplicantsExport, SawRankingExport)
+├── Filament/
+│   ├── Concerns/AdminOnlyAccess.php       # Pembatasan akses khusus Admin
+│   ├── Pages/                             # SiteSettings, ScoreInput, SawRanking
+│   └── Resources/                         # Program, Batch, Faq, Testimonial, StaffMember, Criterion, Applicant
+├── Http/
+│   ├── Controllers/                       # PublicPageController, RegistrationController, StatusCheckController, Admin/ApplicantDocumentController
+│   └── Requests/StoreApplicantRequest.php # Validasi 5 langkah, NIK unik, honeypot, berkas
+├── Models/                                # 11 model Eloquent
+└── Services/
+    ├── ApplicantFilterService.php         # Filter Tahap 1, kode pendaftaran, penyamaran nama
+    └── SawService.php                     # Perhitungan SAW murni (matriks X, R, skor V, ranking)
+config/saw.php                             # Pemetaan kriteria otomatis & opsi MCU (CONTOH)
+docs/                                      # Dokumentasi proyek, pengujian, SAW, SEO, deploy, backup
+resources/
+├── css/tokens.css                         # Token tema Tailwind v4 tunggal (publik & admin)
+└── views/                                 # Komponen UI Blade, halaman publik, view Filament
+storage/app/private/                       # Berkas privat pendaftar (KTP, KK, CV, Ijazah, Transkrip)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Dokumentasi Tambahan (`docs/`)
+- [docs/PROGRESS.md](docs/PROGRESS.md) — Ringkasan akhir progres seluruh tahap & daftar hal yang perlu dikonfirmasi ke LPK.
+- [docs/contoh-saw.md](docs/contoh-saw.md) — Contoh perhitungan manual SAW langkah demi langkah + cara cek di Excel.
+- [docs/MANUAL_TESTING.md](docs/MANUAL_TESTING.md) — Daftar skenario pengujian manual (black box testing).
+- [docs/wireframes.md](docs/wireframes.md) — Wireframe teks halaman publik utama.
+- [docs/SEO.md](docs/SEO.md) — Panduan Google Search Console, sitemap, dan checklist SEO.
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Panduan langkah demi langkah deploy ke hosting produksi.
+- [docs/BACKUP.md](docs/BACKUP.md) — Panduan pencadangan database dan berkas privat pendaftar.

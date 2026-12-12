@@ -1,60 +1,44 @@
-# Progres Pengembangan — LPK Hikari Man Power
+# Ringkasan Akhir Progres Pengembangan — LPK Hikari Man Power
 
-## Langkah 1 — Setup Awal (Selesai)
-- Laravel 13, PHP 8.4, Filament 5 (`/admin`), MySQL (Laragon), Tailwind CSS v4 + Vite.
-- Seeder akun awal Admin & HR (`UserSeeder`).
+Dokumen ini merangkum status seluruh tahap pembangunan aplikasi skripsi **Rancang Bangun Website Informasi dan Sistem Pendaftaran Peserta Berbasis Web dengan Metode Simple Additive Weighting (SAW) pada LPK Hikari Man Power**.
 
-## Langkah 2 — Database & Model (Selesai)
-- 10 tabel inti: `users` (dengan kolom `role`), `programs`, `batches`, `applicants`, `applicant_documents`, `criteria`, `scores`, `faqs`, `testimonials`, `site_settings`.
-- Tambahan pada Langkah 4B: tabel ke-11 `staff_members` (`name`, `position`, `photo_path`, `bio`, `is_active`, `sort_order`, `timestamps`) beserta model `StaffMember` dan `StaffMemberSeeder` (4 staf dummy).
+---
 
-## Langkah 3 — Panel Admin Filament `/admin` (Selesai)
-- Resource Admin-only (`AdminOnlyAccess`): `ProgramResource`, `BatchResource`, `FaqResource`, `TestimonialResource`, `StaffMemberResource` (Staf), `CriterionResource` (dengan banner total bobot aktif & peringatan merah jika ≠ 100%), serta halaman `SiteSettings`.
-- Resource Admin & HR: `ApplicantResource` (filter angkatan/program/status, detail lengkap + pernyataan kesehatan + `filter_reason` + `admin_notes`, lihat/unduh berkas dari storage privat via `ApplicantDocumentController`).
-- Penyelarasan tema panel admin dengan token `resources/css/tokens.css` (primary merah, topbar & sidebar navy, latar terang, logo LPK).
+## Status Seluruh Tahap
 
-## Langkah 4A — Panduan Desain & Wireframe (Selesai)
-- Token warna Tailwind v4 terpusat di `resources/css/tokens.css`, font **Inter** (isi minimal 16px di HP).
-- Komponen Blade: `x-ui.button`, `x-ui.program-card`, `x-ui.input`, `x-ui.badge`, `x-ui.alert`, `x-ui.faq-accordion`, `x-ui.batch-status`, `x-layout.navbar`, `x-layout.footer`, `x-layouts.public`.
-- Halaman `/style-guide` dan dokumen wireframe `docs/wireframes.md`.
+| Tahap | Cakupan | Status |
+| :--- | :--- | :---: |
+| **Langkah 1** | Setup Laravel 13, Filament 5 (`/admin`), MySQL, Tailwind CSS v4 + Vite, `UserSeeder` | Selesai |
+| **Langkah 2** | Skema database (10 tabel awal + tabel ke-11 `staff_members` & kolom pelacakan SAW pada `batches`), model, relasi, dan seeder awal | Selesai |
+| **Langkah 3** | Panel admin Filament `/admin` (Program, Angkatan, FAQ, Testimoni, Staf, Pengaturan Situs, Kriteria SAW, Pendaftar + unduh berkas privat, hak akses Admin vs HR) | Selesai |
+| **Langkah 4A** | Token tema Tailwind v4 (`resources/css/tokens.css`), font Inter, komponen Blade dasar, `/style-guide`, wireframe teks (`docs/wireframes.md`), penyelarasan tema admin | Selesai |
+| **Langkah 4B** | Seluruh halaman publik mobile-first (`/`, `/profil` + Tim Kami, `/program`, `/program/{slug}`, `/alumni`, `/syarat`, `/alur`, `/biaya`, `/faq`, `/kontak`), hero gambar, komponen `page-hero`, navbar dropdown Informasi | Selesai |
+| **Langkah 5** | Form pendaftaran 5 langkah (`/daftar`), tombol per langkah + loading overlay, filter otomatis Tahap 1 (`ApplicantFilterService`), pencegahan NIK ganda, upload 5 berkas ke storage privat dalam 1 transaksi, halaman `/daftar/hasil`, dan `/cek-status` (banner status besar, auto-scroll, nama samar, pesan error netral) | Selesai |
+| **Langkah 6A** | Pembaruan 5 kriteria SAW (`C1`–`C5`), `config/saw.php`, `app/Services/SawService.php`, halaman Filament **Input Nilai** (`/admin/score-input`) dengan konfirmasi pop-up MCU *Tidak layak* & penanda hitung ulang | Selesai |
+| **Langkah 6B** | Halaman Filament **Ranking SAW** (`/admin/saw-ranking`) dengan matriks keputusan, normalisasi, skor akhir, batas kuota, aksi keputusan satuan/massal, ekspor Excel (`maatwebsite/excel` v4 — NIK disamarkan, tanpa KTP/KK), `DummySawSeeder`, dan `docs/contoh-saw.md` | Selesai |
+| **Langkah 7A** | SEO dasar: meta tag unik, canonical, `noindex` halaman non-publik, Open Graph & Twitter Card, JSON-LD (`EducationalOrganization` & `BreadcrumbList`), `spatie/laravel-sitemap` (`sitemap:generate`), `robots.txt`, lazy-loading gambar non-hero, `docs/SEO.md` | Selesai |
+| **Langkah 7B** | Audit kepatuhan `AGENTS.md` & keamanan, perbaikan redirect guest ke `/admin/login`, pemisahan `DatabaseSeeder` (produksi) vs `DummyDataSeeder` (pengujian), `.env.example` produksi, `README.md`, `docs/DEPLOYMENT.md`, `docs/BACKUP.md` | Selesai |
 
-## Langkah 4B — Halaman Publik (Selesai)
-- Seluruh halaman publik dinamis dari database:
-  - `/` (Beranda, termasuk bagian alumni dengan tautan "Lihat semua alumni")
-  - `/profil` (Profil LPK dari `site_settings` + bagian "Tim Kami" dari `staff_members`)
-  - `/program` & `/program/{slug}` (Magang, Tokutei Ginou, Engineering, dan info Job Matching)
-  - `/alumni` (daftar alumni & testimoni aktif dengan filter per program)
-  - `/syarat`, `/alur`, `/biaya`, `/faq`, `/kontak`, serta placeholder `/daftar`
-- Navbar dengan dropdown "Informasi" (Syarat, Alur Pendaftaran, Biaya, FAQ) di desktop dan menu hamburger di HP.
-- Komponen `x-ui.page-hero` dengan latar gambar & overlay navy diterapkan di seluruh halaman publik non-beranda (Profil, Program daftar & detail, Alumni, Syarat, Alur, Biaya, FAQ, Kontak), dengan pengaturan upload gambar header (`page_hero_default` dan per halaman) di tab **Gambar Header** pada Pengaturan Situs serta `hero_image` pada tab **Profil LPK**.
-- Seeder data dummy (`BatchSeeder`, `FaqSeeder`, `TestimonialSeeder`, `StaffMemberSeeder`, plus kunci gambar header di `SiteSettingSeeder`).
+---
 
-## Langkah 5 — Form Pendaftaran, Filter Tahap 1, Upload Berkas, & Cek Status (Selesai)
-- Service `app/Services/ApplicantFilterService.php`: filter otomatis Tahap 1 di server (usia 18–30 tahun per tanggal daftar, pendidikan minimal setara SMA, 4 pernyataan kesehatan awal), generator kode pendaftaran unik `HMP-TAHUN-URUTAN`, serta penyamaran nama untuk cek status.
-- Form pendaftaran multi-langkah (`/daftar`, `RegistrationController`, `StoreApplicantRequest`): 5 langkah dengan indikator progres, tombol navigasi dinamis per langkah (Langkah 1 hanya "Lanjut"; Langkah 2–4 "Sebelumnya" & "Lanjut"; Langkah 5 "Sebelumnya" & "Kirim Pendaftaran", tanpa tombol tidak terpakai di DOM & blokir Enter sebelum Langkah 5), indikator loading pada tombol "Lanjut" dan overlay layar penuh saat kirim pendaftaran, validasi per langkah berbahasa Indonesia, angkatan otomatis mengambil angkatan `open` terbaru (menampilkan *"Pendaftaran belum dibuka"* bila tidak ada), pencegahan NIK ganda per angkatan, honeypot, rate limit (`throttle:5,1`), upload 5 berkas ke disk privat (`local`) dengan nama file acak dalam satu `DB::transaction`, serta halaman hasil (`/daftar/hasil`) dengan pesan netral dan arahan ke Job Matching bila usia > 30 tahun.
-- Halaman `/cek-status` (`StatusCheckController`, `throttle:10,1`): pencarian berdasarkan kode pendaftaran + tanggal lahir, menampilkan banner status besar (ikon, warna per status, teks nyaman dibaca ≥ 16px) di paling atas halaman di atas form, auto-scroll halus tanpa tertutup sticky navbar, indikator loading *"Memeriksa..."* pada tombol, nama samar, program, dan timeline status sederhana tanpa membocorkan field yang salah.
-- Tombol "Daftar Sekarang" diarahkan ke `/daftar`, tombol "Cek Status Pendaftaran" ditambahkan pada hero dan bagian ringkas beranda, serta tautan "Cek Status" ditambahkan di navbar (dropdown Informasi & mobile) serta footer.
-- Seeder pengujian manual `DummyApplicantSeeder` dan panduan `docs/MANUAL_TESTING.md`.
+## Versi Teknologi Terpasang (dari `composer.lock` & `package-lock.json`)
+- **PHP:** `8.4.28`
+- **Laravel Framework:** `v13.46.0`
+- **Filament:** `v5.12.5` (Livewire `v4.4.12`)
+- **maatwebsite/excel:** `4.0.7` (`phpoffice/phpspreadsheet` `5.12.0`)
+- **spatie/laravel-sitemap:** `8.2.0`
+- **Tailwind CSS:** `4.3.5` (`@tailwindcss/vite` `4.3.5`)
+- **Vite:** `7.3.8` (`laravel-vite-plugin` `2.1.0`)
 
-## Langkah 6A — Kriteria SAW Baru, Input Nilai HR, & SawService (Selesai)
-- Pembaruan 5 kriteria SAW (`CriterionSeeder`, tanpa `migrate:fresh`): `C1` Pendidikan (benefit, 10%, auto), `C2` Psikotes (benefit, 15%, manual), `C3` Wawancara (benefit, 15%, manual), `C4` Usia (cost, 25%, auto), dan `C5` MCU (benefit, 35%, manual; total bobot aktif 100%).
-- Konfigurasi `config/saw.php` (CONTOH, MENUNGGU KONFIRMASI HR) untuk pemetaan nilai otomatis Pendidikan (`paket_c=2`, `sma=3`, `smk=4`, `d3=4`, `s1=5`) dan opsi hasil MCU (`5`, `4`, `3`, `unfit`).
-- `app/Services/SawService.php`: layanan perhitungan SAW murni (matriks keputusan X + simpan nilai otomatis dengan `scored_by = null`, normalisasi benefit/cost aman pembagi 0, skor preferensi `V`, urutan menurun + tie-break pendaftar lebih awal, simpan `saw_score` 6 desimal & `saw_rank`, dan penanda `saw_calculated_at` / `saw_needs_recalculation` pada `batches`).
-- Halaman Filament **Input Nilai** (`/admin/score-input`, grup `Seleksi SAW`) untuk Admin dan HR: pemilih angkatan, tabel pendaftar `passed_filter`, input nilai kriteria manual aktif dengan validasi rentang `min_score–max_score`, indikator `Lengkap / Belum lengkap`, pilihan MCU `"Tidak layak"` dengan pop-up konfirmasi yang otomatis mengubah status pendaftar menjadi `rejected` (`admin_notes = "Tidak layak MCU"`), serta peringatan `"Ranking Perlu Dihitung Ulang"` bila nilai diubah setelah ranking pernah dihitung.
+---
 
-## Langkah 6B — Halaman Ranking SAW, Ekspor Excel, & Data Uji (Selesai)
-- Pemasangan `maatwebsite/excel` `v4.0.7` (kompatibel dengan PHP 8.4.28, Laravel 13.46.0, Filament v5.12.5).
-- Halaman Filament **Ranking SAW** (`/admin/saw-ranking`, grup `Seleksi SAW`) untuk Admin dan HR: pemilih angkatan, status total bobot aktif + peringatan merah jika ≠ 100%, tombol **Hitung Ranking** (`SawService`), waktu terakhir dihitung, tabel peringkat dengan penanda & garis batas kuota, Matriks Keputusan (X), Matriks Normalisasi (R), tabel Bobot & Kriteria, serta aksi keputusan akhir (`accepted`/`rejected`) satuan maupun massal beserta `admin_notes`.
-- Dua ekspor Excel (`app/Exports/ApplicantsExport.php` dan `app/Exports/SawRankingExport.php` 4 sheet terpisah) dengan NIK disamarkan (hanya 4 digit terakhir) dan tanpa berkas KTP/KK; tombol ekspor tersedia di `/admin/applicants` dan `/admin/saw-ranking`.
-- Seeder uji `DummySawSeeder` (8 lengkap, 2 `ineligible`, 1 belum lengkap, 1 `Tidak layak MCU`), contoh perhitungan manual `docs/contoh-saw.md`, dan pembaruan skenario pengujian di `docs/MANUAL_TESTING.md`.
-
-## Langkah 7A — SEO Dasar (Selesai)
-- Pemasangan `spatie/laravel-sitemap` `v8.2.0` (kompatibel dengan PHP 8.4.28, Laravel 13.46.0, Filament v5.12.5).
-- Meta tag lengkap di `x-layouts.public`: title unik (`Judul Halaman | LPK Hikari Man Power`), meta description (≤ 160 karakter, halaman program memakai `short_description`), canonical URL, meta robots (`noindex, nofollow` pada `/daftar/hasil`, `/cek-status`, `/style-guide`, dan seluruh `/admin` via `PanelsRenderHook::HEAD_START`).
-- Open Graph (`og:title`, `og:description`, `og:type`, `og:url`, `og:image`, `og:locale=id_ID`) dan Twitter Card.
-- Structured data JSON-LD: `EducationalOrganization` di Beranda (dari `site_settings`, melewati field kosong) dan `BreadcrumbList` di seluruh halaman dalam.
-- Perintah artisan `php artisan sitemap:generate` (`app/Console/Commands/GenerateSitemap.php`) yang menghasilkan `public/sitemap.xml` (hanya halaman publik & detail program aktif), pembaruan `public/robots.txt`, serta `loading="lazy"` pada gambar non-hero.
-- Panduan deployment & Google Search Console di `docs/SEO.md`.
-
-## Tahap Berikutnya (Belum Dikerjakan)
-- Finalisasi & pengujian menyeluruh pra-deploy.
+## Hal yang Masih Perlu Dikonfirmasi & Diisi Bersama Pihak LPK Sebelum Go-Live
+1. **Kriteria, Bobot, dan Skala SAW (Finalisasi HR):**
+   - 5 kriteria saat ini (`C1 Pendidikan 10%`, `C2 Psikotes 15%`, `C3 Wawancara 15%`, `C4 Usia 25%`, `C5 MCU 35%`) beserta pemetaan nilai otomatis di `config/saw.php` masih berstatus **CONTOH, MENUNGGU KONFIRMASI HR**. Setelah disetujui HR, sesuaikan bobot/skala lewat `/admin/criteria` dan `config/saw.php`.
+2. **Konten Resmi Pengaturan Situs (`/admin/site-settings`):**
+   - Ganti seluruh teks placeholder `[DUMMY]`: nomor WhatsApp resmi, nomor telepon tampilan, email, alamat lengkap, jam operasional, tautan Facebook/Instagram/TikTok, profil resmi LPK, rincian biaya resmi, serta foto hero beranda & header halaman.
+3. **Aset Visual & Data Konten Resmi:**
+   - Cek kesesuaian kode warna hex di `resources/css/tokens.css` terhadap logo resmi LPK (`public/images/logo.png`).
+   - Lengkapi konten resmi pada menu **Program**, **FAQ**, **Testimoni Alumni** (beserta foto), dan **Staf / Tim Kami** (beserta foto).
+4. **Domain, Hosting, & Keamanan Produksi:**
+   - Tentukan domain produksi, ganti password akun Admin & HR, aktifkan HTTPS, jalankan `php artisan sitemap:generate`, perbarui URL `Sitemap:` di `public/robots.txt`, dan daftarkan ke Google Search Console sesuai `docs/SEO.md` & `docs/DEPLOYMENT.md`.

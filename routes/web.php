@@ -31,8 +31,10 @@ Route::post('/cek-status', [StatusCheckController::class, 'check'])
     ->middleware('throttle:10,1')
     ->name('status.check');
 
-// Panduan desain (Style Guide)
-Route::view('/style-guide', 'style-guide')->name('style-guide');
+// Panduan desain (Style Guide — hanya aktif di lingkungan local, tidak diekspos di produksi)
+if (app()->isLocal()) {
+    Route::view('/style-guide', 'style-guide')->name('style-guide');
+}
 
 // Akses berkas privat pendaftar (khusus Admin & HR login)
 Route::middleware('auth')
