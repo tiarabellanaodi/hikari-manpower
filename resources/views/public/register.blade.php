@@ -1,6 +1,10 @@
 <x-layouts.public
     title="Pendaftaran Peserta"
-    description="Formulir pendaftaran peserta daring LPK Hikari Man Power Purwakarta dengan penyaringan awal otomatis."
+    description="Formulir pendaftaran peserta daring LPK Hikari Man Power Purwakarta untuk program Magang, Tokutei Ginou, dan Engineering."
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'Pendaftaran Peserta', 'url' => route('register.index')],
+    ]"
 >
     <x-ui.page-hero
         title="Formulir Pendaftaran Peserta"

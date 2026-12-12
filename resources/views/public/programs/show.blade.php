@@ -1,6 +1,11 @@
 <x-layouts.public
     :title="$program->name"
-    :description="$program->short_description ?? 'Informasi lengkap program ' . $program->name . ' di LPK Hikari Man Power Purwakarta.'"
+    :description="$program->short_description ?: 'Informasi lengkap program ' . $program->name . ' di LPK Hikari Man Power Purwakarta.'"
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'Program', 'url' => route('programs.index')],
+        ['name' => $program->name, 'url' => route('programs.show', $program)],
+    ]"
 >
     <x-ui.page-hero
         :title="$program->name"

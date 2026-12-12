@@ -1,6 +1,10 @@
 <x-layouts.public
     title="Alur Pendaftaran"
-    description="Alur pendaftaran dan seleksi peserta LPK Hikari Man Power Purwakarta dari pendaftaran daring, filter awal, psikotes dan wawancara, hingga perankingan SAW."
+    description="Alur pendaftaran dan seleksi peserta LPK Hikari Man Power Purwakarta dari daftar daring, filter awal, psikotes, wawancara, hingga perankingan SAW."
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'Alur Pendaftaran', 'url' => route('flow')],
+    ]"
 >
     <x-ui.page-hero
         title="Alur Pendaftaran & Seleksi"

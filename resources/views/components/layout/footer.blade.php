@@ -26,6 +26,8 @@
                                 src="{{ asset('images/logo.png') }}"
                                 alt="Logo LPK Hikari Man Power"
                                 class="h-full w-full object-contain"
+                                loading="lazy"
+                                decoding="async"
                             >
                         </span>
                     @else

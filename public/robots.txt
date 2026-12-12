@@ -1,2 +1,11 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /storage/private
+Disallow: /daftar/hasil
+Disallow: /cek-status
+Disallow: /style-guide
+
+# Ganti URL domain di bawah dengan domain produksi setelah website live
+Sitemap: http://hikari-manpower.test/sitemap.xml

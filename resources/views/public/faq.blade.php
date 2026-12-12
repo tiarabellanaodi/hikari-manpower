@@ -1,6 +1,10 @@
 <x-layouts.public
     title="Pertanyaan Umum (FAQ)"
-    description="Kumpulan pertanyaan yang sering diajukan calon peserta mengenai biaya, syarat, alur, kesehatan, dan durasi pelatihan di LPK Hikari Man Power."
+    description="Jawaban pertanyaan umum mengenai biaya, syarat, alur seleksi, kesehatan, dan durasi pelatihan di LPK Hikari Man Power Purwakarta."
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'FAQ', 'url' => route('faq')],
+    ]"
 >
     <x-ui.page-hero
         title="Pertanyaan yang Sering Diajukan (FAQ)"

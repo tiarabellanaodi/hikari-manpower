@@ -73,3 +73,14 @@ php artisan db:seed --class=DummySawSeeder
     - Saat hasil ditemukan → banner status besar (ikon + judul besar + teks penjelasan ≥ 16px) tampil di paling atas di atas form pencarian, halaman otomatis menggulir halus ke banner tanpa tertutup navbar, dan tombol form di bawahnya berbunyi **Cek Pendaftaran Lain**.
     - Uji warna/ikon banner pada beberapa status (mis. `passed_filter` biru navy, `ineligible` oranye dengan link Job Matching untuk usia > 30, `accepted` hijau, `rejected` merah gelap lembut).
     - Saat data tidak ditemukan → pesan error netral tampil jelas di atas form dan halaman otomatis menggulir ke pesan tersebut.
+
+---
+
+## Skenario Pengujian Langkah 7A (SEO Dasar)
+17. **Meta Tag, Canonical, Open Graph, & Noindex (View Source)**
+    - Buka `/` lalu tekan `Ctrl+U` (View Page Source): pastikan `<html lang="id">`, `<title>Beranda | LPK Hikari Man Power</title>`, `<meta name="description">`, `<link rel="canonical">`, `<meta name="robots" content="index, follow">`, tag `og:*` (`og:locale="id_ID"`, `og:image`), `twitter:card`, dan `<script type="application/ld+json">` bertipe `EducationalOrganization`.
+    - Buka `/program/magang` lalu View Source: pastikan `description` berasal dari `short_description` program dan terdapat JSON-LD `BreadcrumbList`.
+    - Buka `/cek-status`, `/daftar/hasil`, dan `/admin/login` lalu View Source: pastikan terdapat `<meta name="robots" content="noindex, nofollow">`.
+18. **Sitemap & Robots.txt**
+    - Jalankan `php artisan sitemap:generate`, lalu buka `/sitemap.xml` → pastikan seluruh halaman publik dan detail program aktif muncul, dan **tidak ada** `/admin`, `/daftar/hasil`, atau `/cek-status`.
+    - Buka `/robots.txt` → pastikan memuat `Disallow: /admin`, `Disallow: /storage/private`, dan baris `Sitemap:`.

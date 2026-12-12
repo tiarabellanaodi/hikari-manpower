@@ -48,5 +48,13 @@
 - Dua ekspor Excel (`app/Exports/ApplicantsExport.php` dan `app/Exports/SawRankingExport.php` 4 sheet terpisah) dengan NIK disamarkan (hanya 4 digit terakhir) dan tanpa berkas KTP/KK; tombol ekspor tersedia di `/admin/applicants` dan `/admin/saw-ranking`.
 - Seeder uji `DummySawSeeder` (8 lengkap, 2 `ineligible`, 1 belum lengkap, 1 `Tidak layak MCU`), contoh perhitungan manual `docs/contoh-saw.md`, dan pembaruan skenario pengujian di `docs/MANUAL_TESTING.md`.
 
+## Langkah 7A — SEO Dasar (Selesai)
+- Pemasangan `spatie/laravel-sitemap` `v8.2.0` (kompatibel dengan PHP 8.4.28, Laravel 13.46.0, Filament v5.12.5).
+- Meta tag lengkap di `x-layouts.public`: title unik (`Judul Halaman | LPK Hikari Man Power`), meta description (≤ 160 karakter, halaman program memakai `short_description`), canonical URL, meta robots (`noindex, nofollow` pada `/daftar/hasil`, `/cek-status`, `/style-guide`, dan seluruh `/admin` via `PanelsRenderHook::HEAD_START`).
+- Open Graph (`og:title`, `og:description`, `og:type`, `og:url`, `og:image`, `og:locale=id_ID`) dan Twitter Card.
+- Structured data JSON-LD: `EducationalOrganization` di Beranda (dari `site_settings`, melewati field kosong) dan `BreadcrumbList` di seluruh halaman dalam.
+- Perintah artisan `php artisan sitemap:generate` (`app/Console/Commands/GenerateSitemap.php`) yang menghasilkan `public/sitemap.xml` (hanya halaman publik & detail program aktif), pembaruan `public/robots.txt`, serta `loading="lazy"` pada gambar non-hero.
+- Panduan deployment & Google Search Console di `docs/SEO.md`.
+
 ## Tahap Berikutnya (Belum Dikerjakan)
-- SEO lanjutan (Open Graph, `sitemap.xml`, `robots.txt`).
+- Finalisasi & pengujian menyeluruh pra-deploy.

@@ -1,6 +1,10 @@
 <x-layouts.public
     title="Syarat Pendaftaran"
-    description="Syarat umum pendaftaran peserta LPK Hikari Man Power Purwakarta: batas usia 18–30 tahun, pendidikan minimal setara SMA, pernyataan kesehatan awal, dan berkas persyaratan."
+    description="Syarat pendaftaran LPK Hikari Man Power Purwakarta: usia 18–30 tahun, minimal setara SMA, pernyataan kesehatan awal, dan berkas persyaratan."
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'Syarat Pendaftaran', 'url' => route('requirements')],
+    ]"
 >
     <x-ui.page-hero
         title="Syarat Pendaftaran Peserta"

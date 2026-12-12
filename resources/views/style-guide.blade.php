@@ -1,4 +1,4 @@
-<x-layouts.public title="Panduan Desain (Style Guide)" description="Panduan warna, tipografi, dan komponen UI LPK Hikari Man Power.">
+<x-layouts.public title="Panduan Desain (Style Guide)" description="Panduan warna, tipografi, dan komponen UI LPK Hikari Man Power." :noindex="true">
     {{-- Header Style Guide (Navy Dark + 1 dekorasi lingkaran merah ala matahari Jepang) --}}
     <section class="relative overflow-hidden bg-navy-dark py-14 text-white">
         <div class="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-primary/20" aria-hidden="true"></div>

@@ -1,6 +1,10 @@
 <x-layouts.public
     title="Kontak"
-    description="Alamat, nomor WhatsApp, email, jam operasional, dan tautan media sosial resmi LPK Hikari Man Power Purwakarta."
+    description="Alamat, nomor WhatsApp, email, jam operasional, dan media sosial resmi LPK Hikari Man Power Purwakarta."
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'Kontak', 'url' => route('contact')],
+    ]"
 >
     <x-ui.page-hero
         title="Kontak & Lokasi LPK"

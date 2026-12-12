@@ -1,6 +1,10 @@
 <x-layouts.public
     title="Informasi Biaya"
     description="Informasi resmi biaya pelatihan, asrama, dokumen, dan pemberangkatan ke Jepang di LPK Hikari Man Power Purwakarta."
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'Informasi Biaya', 'url' => route('cost')],
+    ]"
 >
     <x-ui.page-hero
         title="Informasi Biaya Pelatihan & Pemberangkatan"

@@ -1,6 +1,7 @@
 <x-layouts.public
     title="Cek Status Pendaftaran"
     description="Cek status pendaftaran peserta LPK Hikari Man Power Purwakarta menggunakan kode pendaftaran dan tanggal lahir."
+    :noindex="true"
 >
     <x-ui.page-hero
         title="Cek Status Pendaftaran"

@@ -1,6 +1,10 @@
 <x-layouts.public
     title="Profil LPK"
-    description="Profil LPK Hikari Man Power Purwakarta — sejarah, status Sending Organization (SO), pelatihan dan keberangkatan satu pintu, serta Tim Kami."
+    description="Profil LPK Hikari Man Power Purwakarta: sejarah, status Sending Organization (SO), pelatihan satu pintu, dan daftar Tim Kami."
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'Profil LPK', 'url' => route('profile')],
+    ]"
 >
     <x-ui.page-hero
         title="Profil LPK Hikari Man Power"
@@ -90,6 +94,8 @@
                                         src="{{ asset('storage/' . $staff->photo_path) }}"
                                         alt="Foto {{ $staff->name }}"
                                         class="h-24 w-24 rounded-full object-cover ring-4 ring-surface"
+                                        loading="lazy"
+                                        decoding="async"
                                     >
                                 @else
                                     <div class="flex h-24 w-24 items-center justify-center rounded-full bg-secondary text-2xl font-bold text-white ring-4 ring-surface" aria-hidden="true">

@@ -1,6 +1,10 @@
 <x-layouts.public
     title="Alumni & Testimoni"
     description="Daftar alumni dan testimoni peserta LPK Hikari Man Power Purwakarta yang telah berangkat dan bekerja di Jepang."
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'Alumni & Testimoni', 'url' => route('alumni')],
+    ]"
 >
     <x-ui.page-hero
         title="Alumni & Testimoni"
@@ -62,6 +66,8 @@
                                             src="{{ asset('storage/' . $testimonial->photo_path) }}"
                                             alt="Foto {{ $testimonial->name }}"
                                             class="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white"
+                                            loading="lazy"
+                                            decoding="async"
                                         >
                                     @else
                                         <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-secondary text-base font-bold text-white" aria-hidden="true">

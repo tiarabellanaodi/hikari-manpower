@@ -1,6 +1,49 @@
+@php
+    $orgSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'EducationalOrganization',
+        'name' => 'LPK Hikari Man Power',
+        'url' => url('/'),
+        'description' => 'Lembaga Pelatihan Kerja dan Sending Organization (SO) pemberangkatan kerja ke Jepang satu pintu di Purwakarta, Jawa Barat.',
+    ];
+
+    if (file_exists(public_path('images/logo.png'))) {
+        $orgSchema['logo'] = asset('images/logo.png');
+    }
+
+    if (! empty($settings['phone_display'])) {
+        $orgSchema['telephone'] = trim((string) $settings['phone_display']);
+    }
+
+    if (! empty($settings['email'])) {
+        $orgSchema['email'] = trim((string) $settings['email']);
+    }
+
+    if (! empty($settings['address'])) {
+        $orgSchema['address'] = [
+            '@type' => 'PostalAddress',
+            'streetAddress' => trim((string) $settings['address']),
+            'addressLocality' => 'Purwakarta',
+            'addressRegion' => 'Jawa Barat',
+            'addressCountry' => 'ID',
+        ];
+    }
+
+    $sameAs = array_values(array_filter([
+        $settings['facebook_url'] ?? null,
+        $settings['instagram_url'] ?? null,
+        $settings['tiktok_url'] ?? null,
+    ], fn ($url) => is_string($url) && trim($url) !== ''));
+
+    if (count($sameAs) > 0) {
+        $orgSchema['sameAs'] = $sameAs;
+    }
+@endphp
+
 <x-layouts.public
     title="Beranda"
-    description="LPK Hikari Man Power Purwakarta — Sending Organization (SO) resmi pelatihan dan pemberangkatan kerja ke Jepang satu pintu."
+    description="LPK Hikari Man Power Purwakarta — Sending Organization (SO) resmi pelatihan 6 bulan di asrama dan pemberangkatan kerja ke Jepang satu pintu."
+    :json-ld="$orgSchema"
 >
     {{-- 1. Hero Section (Gambar dari site_settings / public/images/hero.jpg / fallback latar navy + overlay navy) --}}
     @php
@@ -215,6 +258,8 @@
                                         src="{{ asset('storage/' . $testimonial->photo_path) }}"
                                         alt="Foto {{ $testimonial->name }}"
                                         class="h-12 w-12 shrink-0 rounded-full object-cover"
+                                        loading="lazy"
+                                        decoding="async"
                                     >
                                 @else
                                     <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-white" aria-hidden="true">

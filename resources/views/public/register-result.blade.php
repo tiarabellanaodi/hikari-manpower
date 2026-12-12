@@ -1,6 +1,7 @@
 <x-layouts.public
     title="Hasil Pendaftaran"
     description="Ringkasan hasil pendaftaran dan penyaringan awal peserta LPK Hikari Man Power Purwakarta."
+    :noindex="true"
 >
     <x-ui.page-hero
         title="Hasil Pendaftaran"

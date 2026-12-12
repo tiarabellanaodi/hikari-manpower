@@ -1,6 +1,10 @@
 <x-layouts.public
     title="Program Pelatihan"
-    description="Daftar program pelatihan dan penyaluran kerja ke Jepang di LPK Hikari Man Power: Magang, Tokutei Ginou (TG), Engineering, dan informasi Job Matching."
+    description="Daftar program kerja ke Jepang di LPK Hikari Man Power: Magang, Tokutei Ginou (TG), Engineering, dan informasi Job Matching."
+    :breadcrumbs="[
+        ['name' => 'Beranda', 'url' => route('home')],
+        ['name' => 'Program Pelatihan', 'url' => route('programs.index')],
+    ]"
 >
     <x-ui.page-hero
         title="Program Pelatihan & Penyaluran"
